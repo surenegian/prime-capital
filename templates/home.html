@@ -185,21 +185,33 @@ details{box-sizing:border-box}details[data-closing] summary i{transform:rotate(4
   // Feature tiles loop while on screen: play, hold, ease back (no delays on the way out), play again.
   // Pause button for WCAG 2.2.2; Reduce Motion plays them once; nothing runs off screen or in a hidden tab.
   const tiles = [...document.querySelectorAll('.bento .t')], btn = document.querySelector('.loopbtn');
-  const timers = new Map(), seen = new Set();
+  const seen = new Set(), running = new Set(), gen = new Map();
   let paused = false;
-  const stop = (t) => { clearTimeout(timers.get(t)); timers.delete(t); };
+  const HOLD = 1000;   // after a tile's own animation has finished
   const still = () => paused || rm.matches || document.hidden;
-  const cycle = (t, i) => {
-    t.classList.add('play');
-    if (still()) return stop(t);
-    timers.set(t, setTimeout(() => {
-      if (still()) return stop(t);
-      t.classList.add('again');   // replays start right away (the first play waits for the tile to fade in)
-      t.classList.remove('play');
-      timers.set(t, setTimeout(() => cycle(t, i), 1100));
-    }, 4200 + (i % 4) * 250));   // ~2.2s to play in, then ~2s hold
+  const stop = (t) => gen.set(t, (gen.get(t) || 0) + 1);
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const done = (t) => Promise.all(t.getAnimations({ subtree: true }).map((a) => a.finished.catch(() => {})));
+  const start = async (t) => {
+    if (running.has(t)) return;
+    running.add(t);
+    const g = (gen.get(t) || 0) + 1; gen.set(t, g);
+    const live = () => gen.get(t) === g && !still();
+    try {
+      if (!t.classList.contains('again')) await wait(350 + tiles.indexOf(t) * 45);
+      while (live()) {
+        t.classList.add('play');
+        await done(t); await wait(HOLD);
+        if (!live()) break;
+        t.classList.add('again');   // replays start right away (the first play waits for the tile to fade in)
+        t.classList.remove('play');
+        await done(t);
+      }
+    } finally {
+      running.delete(t);
+      if (still()) t.classList.add('play');
+    }
   };
-  const start = (t) => { const i = tiles.indexOf(t); if (!timers.has(t)) timers.set(t, setTimeout(() => cycle(t, i), 350 + i * 45)); };
   const tio = new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting) { seen.add(e.target); start(e.target); } else { seen.delete(e.target); stop(e.target); }
   }), { threshold: 0.25 });
