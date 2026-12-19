@@ -277,7 +277,7 @@ DOC_PAGES = {
 }
 
 APP_STORE_ID = "6792149434"
-PAPER = "#f7f5f0"   # warm stone; the same value the home template uses
+PAPER = "#1d1611"   # dark brown page background, the same value the home and doc templates use
 
 FACT_FIXES = {
     "(24 supported)": "(25 supported)",   # CurrencyCode now has 25 cases (Armenian dram added)
