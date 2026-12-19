@@ -20,24 +20,23 @@ OG_IMAGE = "assets/img/og-image.png"
 # the real Prime Capital copy for each page, keyed by page slug ("" = home)
 PAGE_SEO = {
     "": (
-        "Prime Capital — Privacy-First Personal Finance for iPhone",
-        "Prime Capital is a local-first personal finance tracker for iPhone with no server, "
-        "no sign-up, and no ads. Your accounts and transactions stay on your device or your "
-        "own private iCloud — never on ours. Available in English, German, Spanish, French, "
-        "Italian, Dutch, Portuguese, Russian, and Armenian.",
+        "Prime Capital: Private Budget and Expense Tracker for iPhone",
+        "Free budget and expense tracker for iPhone. Accounts, budgets, savings goals and "
+        "Apple Pay logging, all on your device. No account, no server, no ads.",
     ),
     "privacy": (
-        "Privacy Policy – Prime Capital",
+        "Privacy Policy - Prime Capital budget app",
         "How Prime Capital handles your data: no server, no account, no analytics, and no ad "
         "tracking. Everything stays on your device or your own private iCloud.",
     ),
     "terms": (
-        "Terms of Service – Prime Capital",
-        "The terms governing use of Prime Capital, a local-first personal finance tracker for iPhone.",
+        "Terms of Service - Prime Capital budget app",
+        "The terms governing use of Prime Capital, a private budget and expense tracker for iPhone.",
     ),
     "support": (
-        "Support – Prime Capital",
-        "Get help with Prime Capital, or contact us directly with a question or issue.",
+        "Support - Prime Capital budget app",
+        "Get help with Prime Capital, the private budget and expense tracker for iPhone, "
+        "or contact us directly with a question or issue.",
     ),
 }
 
@@ -346,8 +345,17 @@ def home_seo() -> str:
         "url": SITE_URL + "/",
         "downloadUrl": f"https://apps.apple.com/app/id{APP_STORE_ID}",
         "description": desc,
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},   # free on the App Store, no in-app purchases
         "inLanguage": ["en", "de", "es", "fr", "it", "nl", "pt", "ru", "hy"],
-        "sameAs": ["https://www.linkedin.com/company/prime-capital-finance", "https://www.instagram.com/primecapitalapp"],
+        "sameAs": [f"https://apps.apple.com/app/id{APP_STORE_ID}", "https://www.linkedin.com/company/prime-capital-finance", "https://www.instagram.com/primecapitalapp"],
+    }, ensure_ascii=False)
+    # the Quick answers on the page, as FAQ structured data (read from the template so the two never drift apart)
+    qa = re.findall(r'<summary><b[^>]*>(.*?)</b>.*?</summary><p[^>]*>(.*?)</p>', home, re.S)
+    assert len(qa) >= 6, "Quick answers not found in templates/home.html"
+    faq = json.dumps({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa],
     }, ensure_ascii=False)
     return "\n".join([
         f"<title>{title}</title>",
@@ -372,6 +380,7 @@ def home_seo() -> str:
         f'<meta name="twitter:description" content="{desc}">',
         f'<meta name="twitter:image" content="{image}">',
         f'<script type="application/ld+json">{ld}</script>',
+        f'<script type="application/ld+json">{faq}</script>',
     ])
 
 apply_appearance()
