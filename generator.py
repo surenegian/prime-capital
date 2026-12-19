@@ -353,7 +353,7 @@ def home_seo() -> str:
         f"<title>{title}</title>",
         f'<meta name="description" content="{desc}">',
         f'<link rel="canonical" href="{SITE_URL}/">',
-        f'<meta name="theme-color" content="{PAPER}">',
+        '<meta name="theme-color" content="#1d1611">',   # the home page starts and ends dark
         f'<meta name="apple-itunes-app" content="app-id={APP_STORE_ID}">',
         f'<link rel="icon" href="{LOGO_IMG}">',
         f'<link rel="apple-touch-icon" href="{LOGO_IMG}">',
