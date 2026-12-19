@@ -1,469 +1,183 @@
 <!doctype html>
-<!-- Home page template. generator.py injects the SEO block into <head> and writes site/index.html.
-     Notes carried over from earlier phone-mockup bugs: explicit width+height (never aspect-ratio + min()),
-     box-sizing:content-box on the frame, object-fit:contain on screenshots, and every dimension scales
-     off the single --w variable so bezel, radius and island stay proportional. -->
+<!-- Home page template (the W1 design: wallet-card hero, keynote bento). generator.py injects the SEO block into <head>
+     and writes site/index.html. All motion is CSS transforms/opacity plus a small scroll/IntersectionObserver script;
+     prefers-reduced-motion turns it off, and <noscript> shows every tile in its finished state. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!--SEO-->
 <style>
-:root{
-  --bg:#f7f5f0; --stone:#ecE9e1; --stone2:#e3dfd5; --ink:#131313; --muted:#67655f; --hair:rgba(19,19,19,.11);
-  --accent:__ACCENT__;
-  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",system-ui,sans-serif;
-  --ease:cubic-bezier(.32,.72,0,1);
-}
-*{box-sizing:border-box;margin:0}
-html{background:var(--bg);scroll-behavior:smooth}
-body{font:16px/1.55 var(--sans);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:inherit}
-.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:10px}
-
-/* header */
-header{position:sticky;top:0;z-index:20;background:rgba(247,245,240,.96);border-bottom:1px solid var(--hair)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px;letter-spacing:-.01em;text-decoration:none}
-.brand img{width:28px;height:28px;border-radius:8px}
-.btn{display:inline-flex;align-items:center;min-height:40px;padding:0 18px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;font-size:14px;text-decoration:none;transition:transform .35s var(--ease),background .3s}
-.btn:active{transform:scale(.97)}
-@media (hover:hover){.btn:hover{background:#000}}
-
-/* type */
-h1{font-size:clamp(44px,6.6vw,84px);line-height:1;letter-spacing:-.045em;font-weight:600;max-width:680px;text-wrap:balance}
-h2{font-size:clamp(30px,4vw,46px);line-height:1.04;letter-spacing:-.035em;font-weight:600;max-width:680px;text-wrap:balance}
-.lede{margin-top:20px;font-size:clamp(18px,1.8vw,21px);line-height:1.45;color:var(--muted);max-width:480px;text-wrap:pretty}
-.cta{margin-top:28px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.cta img{height:48px;display:block;transition:transform .35s var(--ease)}
-.cta a:active img{transform:scale(.97)}
-.eyebrow{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
-
-/* phone */
-.phone{--w:260px;box-sizing:content-box;position:relative;width:var(--w);height:calc(var(--w)*2.1727);padding:4px;border-radius:calc(var(--w)*.17);background:#0c0c0c;box-shadow:0 0 0 1px rgba(0,0,0,.35),0 1px 0 rgba(255,255,255,.08) inset,0 40px 60px -30px rgba(19,19,19,.45),0 12px 24px -12px rgba(19,19,19,.25);flex:none}
-.phone img{display:block;width:100%;height:100%;object-fit:contain;border-radius:calc(var(--w)*.157);background:#000;pointer-events:none;-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
-.phone:after{content:"";position:absolute;left:50%;top:calc(var(--w)*.0462);width:21%;height:calc(var(--w)*.0654);transform:translateX(-50%);border-radius:calc(var(--w)*.0346);background:#050505;z-index:2147483000;pointer-events:none}
-
-/* hero */
-.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:32px;align-items:center;padding:48px 24px 40px;max-width:1160px;margin:0 auto}
-.stage{position:relative;background:var(--stone);border:1px solid var(--hair);border-radius:36px;height:440px;margin-top:230px;overflow:visible;display:flex;justify-content:center;align-items:flex-end}
-.stage .phone{--w:270px;margin-bottom:40px;transform-style:preserve-3d;will-change:transform}
-.note{position:absolute;left:20px;bottom:20px;z-index:2;display:flex;align-items:center;gap:10px;padding:10px 14px 10px 10px;border-radius:16px;background:rgba(247,245,240,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.7);font-size:13px;font-weight:600;line-height:1.3;box-shadow:0 10px 24px -14px rgba(19,19,19,.35)}
-.note i{width:30px;height:30px;border-radius:9px;background:var(--ink);display:grid;place-items:center;flex:none}
-.note svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.note small{display:block;font-weight:400;color:var(--muted);font-size:12px}
-
-/* showcase */
-.show{padding-top:56px;padding-bottom:24px}
-.show-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
-.card{margin-top:32px;display:grid;grid-template-columns:1fr 1fr;background:var(--stone);border:1px solid var(--hair);border-radius:36px;overflow:hidden;min-height:560px}
-.tabs{display:flex;flex-direction:column;justify-content:center;padding:24px 16px 24px 40px}
-.tab{position:relative;text-align:left;font:inherit;background:none;border:0;border-top:1px solid var(--hair);padding:18px 0 18px 20px;cursor:pointer;color:var(--muted);transition:color .6s cubic-bezier(.4,0,.2,1),background-color .6s cubic-bezier(.4,0,.2,1),border-color .6s cubic-bezier(.4,0,.2,1)}
-.tab:first-child{border-top:0}
-.tab:before,.tab .bar{content:"";position:absolute;left:0;top:20px;bottom:20px;width:2px;border-radius:2px}
-.tab:before{background:var(--hair);transform:scaleY(0);transform-origin:center;transition:transform .7s cubic-bezier(.4,0,.2,1)}
-.tab .bar{background:var(--accent);transform:scaleY(0);transform-origin:top;will-change:transform}
-.tab .th{display:block;font-size:19px;font-weight:600;letter-spacing:-.015em;line-height:1.25;color:var(--ink);opacity:.62;transition:opacity .6s cubic-bezier(.4,0,.2,1),color .6s cubic-bezier(.4,0,.2,1)}
-.tab .th .s{display:none}
-.tab .tp{display:block;height:0;overflow:hidden;opacity:0;font-size:15px;line-height:1.5;color:var(--muted);max-width:380px;transition:height .8s cubic-bezier(.4,0,.2,1),opacity .7s cubic-bezier(.4,0,.2,1) .1s,margin .6s cubic-bezier(.4,0,.2,1)}
-.tab[aria-selected="true"] .th{opacity:1}
-.tab[aria-selected="true"]:before{transform:scaleY(1)}
-.card.noauto .tab[aria-selected="true"] .bar{transform:scaleY(1)}
-.tab[aria-selected="true"] .tp{height:calc(15px*1.5*3);opacity:1;margin-top:6px}
-@media (hover:hover){.tab:hover .th{opacity:1}}
-.view{position:relative;background:var(--stone2);display:flex;justify-content:center;align-items:flex-end;overflow:hidden;border-left:1px solid var(--hair)}
-.view .phone{--w:250px;margin-top:40px;margin-bottom:-90px;cursor:pointer;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
-.dots{position:absolute;top:14px;right:14px;z-index:3;display:flex}
-.dots button{width:22px;height:30px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
-.dots button:before{content:"";width:7px;height:7px;border-radius:50%;background:rgba(19,19,19,.52);transition:width .7s cubic-bezier(.4,0,.2,1),background-color .6s cubic-bezier(.4,0,.2,1)}
-.dots button[aria-current="true"]:before{width:20px;border-radius:4px;background:var(--accent)}
-.pp{position:absolute;top:8px;left:8px;z-index:3;width:44px;height:44px;padding:0;border:0;background:none;color:var(--ink);cursor:pointer;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
-.pp:before{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--bg);border:1px solid var(--hair);transition:transform .1s ease-out}
-.pp:active:before{transform:scale(.94)}
-.pp:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:50%}
-.pp svg{position:relative;width:12px;height:12px;fill:currentColor}
-.card:not(.noauto) .pp .i-play,.card.noauto .pp .i-pause{display:none}
-.view .phone img{position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px);opacity:0;z-index:1;transition:opacity 0s linear 1s}
-.view .phone img.on{opacity:1;z-index:2;transition:opacity 1s cubic-bezier(.4,0,.2,1)}
-.also{margin-top:20px;font-size:14px;color:var(--muted)}
-.also b{color:var(--ink);font-weight:600}
-
-/* privacy band */
-.band{padding-top:88px;padding-bottom:8px}
-.band p.big{font-size:clamp(30px,4.6vw,56px);line-height:1.04;letter-spacing:-.04em;font-weight:600;max-width:680px}
-.band .w{color:rgba(19,19,19,.22);transition:color .7s var(--ease)}
-.band .w.on{color:var(--ink)}
-.facts{margin-top:40px;display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--hair)}
-.fact{padding:24px 24px 0 0}
-.fact+.fact{padding-left:24px;border-left:1px solid var(--hair)}
-.fact b{display:block;font-size:19px;font-weight:600;letter-spacing:-.015em}
-.fact span{display:block;margin-top:4px;color:var(--muted);font-size:15px;max-width:300px}
-
-/* faq */
-.faqs{padding-top:72px}
-.faq{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;column-gap:48px;align-items:start;border-top:1px solid var(--hair)}
-.faq .col{display:flex;flex-direction:column;min-width:0}
-details{border-bottom:1px solid var(--hair)}
-summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:60px;font-size:17px;font-weight:600;letter-spacing:-.01em}
-summary::-webkit-details-marker{display:none}
-summary{transition:background-color .25s;-webkit-tap-highlight-color:transparent}
-summary:active{background:rgba(19,19,19,.05)}
-a,button,summary{touch-action:manipulation}
-summary:after{content:"";flex:none;width:8px;height:8px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(45deg) translateY(-2px)}
-details[open]:not(.closing) summary:after{transform:rotate(225deg) translateY(-2px)}
-summary:after{transition:transform .5s cubic-bezier(.4,0,.2,1)}
-details p{padding:0 0 20px;color:var(--muted);font-size:15px;max-width:460px}
-
-/* close */
-.end{margin-top:72px;border-top:1px solid var(--hair);padding:56px 0}
-.end .wrap{display:flex;flex-direction:column;align-items:flex-start;gap:24px}
-.end h2{font-size:clamp(28px,3.4vw,40px);max-width:none;text-wrap:balance}
-.end .cta{margin-top:0}
-footer{border-top:1px solid var(--hair);padding:20px 0 28px;font-size:14px;color:var(--muted)}
-footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-footer a{text-decoration:none;display:inline-flex;min-height:44px;align-items:center;padding:0 10px}
-.follow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:14px}
-.follow span{color:var(--muted);margin-right:4px}
-.follow a{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px 0 12px;border:1px solid var(--hair);border-radius:999px;color:var(--ink);font-weight:600;text-decoration:none;background:var(--bg);transition:border-color .3s,background-color .3s}
-@media (hover:hover){.follow a:hover{border-color:rgba(19,19,19,.35)}}
-.follow svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-@media (max-width:480px){footer{font-size:13px}footer .wrap{gap:0 4px}footer a{padding:0 6px}}
-
-.rv{opacity:0;transform:translateY(20px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+body{margin:0;background:#f7f5f0;color:#131313;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+html{scroll-behavior:smooth}#features,#duo{scroll-margin-top:72px}
+:focus-visible{outline:2px solid #e9b872;outline-offset:3px;border-radius:8px}
+footer a{color:inherit}.navlinks a{color:inherit;text-decoration:none}@media (hover:hover){.navlinks a:hover{color:#f6efe6}}
+.pill{display:inline-flex;align-items:center;border:1px solid #4a3d33;color:#f6efe6;text-decoration:none;padding:10px 16px;border-radius:99px;font-size:14px;min-height:44px;box-sizing:border-box}
+:root{interpolate-size:allow-keywords}
+a{color:#1f4d3a}
+.chrome{background:linear-gradient(180deg,#fff 0%,#d9cfc3 38%,#7d6f62 62%,#f3ece3 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gold{background:linear-gradient(180deg,#ffe3ad 0%,#e9b872 50%,#a8733a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sheen{background:linear-gradient(100deg,#7d6f62 0%,#d9cfc3 30%,#fff 42%,#fff 46%,#d9cfc3 58%,#7d6f62 80%,#efe7dc 100%);background-size:300% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;transition:background-position 2.4s cubic-bezier(.3,.6,.2,1) .3s}
+.in .sheen{background-position:0 0}
+.topbar{position:fixed;top:10px;left:50%;width:min(760px,calc(100% - 24px));transform:translate(-50%,-140%);transition:transform .5s cubic-bezier(.2,.8,.2,1);z-index:50}
+.topbar.show{transform:translate(-50%,0)}
+.hero{--p:0}
+.fanwrap{transform:perspective(1200px) rotateX(var(--ry,0deg)) rotateY(var(--rx,0deg));transition:transform .4s ease-out}
+.pos{position:absolute;left:-5px;top:70px;will-change:transform}
+.pos.b{transform:translate(calc(-255px*(1 - var(--p))),calc(95px*(1 - var(--p)))) rotate(calc(-10deg*(1 - var(--p))))}
+.pos.k{transform:translate(calc(255px*(1 - var(--p))),calc(95px*(1 - var(--p)))) rotate(calc(10deg*(1 - var(--p))))}
+.pos.s{z-index:2;transform:translate(0,calc(150px*(1 - var(--p)) - 40px*var(--p))) rotate(calc(-2deg*(1 - var(--p))));opacity:calc(1 - var(--p)*2.2)}
+.phonepos{position:relative;z-index:1;transform:translateY(calc(var(--p)*120px)) scale(calc(1 - var(--p)*.06))}
+@keyframes deal{from{transform:translate(var(--fx),var(--fy)) rotate(var(--fr)) scale(.9);opacity:0}}
+@keyframes rise{from{transform:translateY(90px);opacity:0}}
+@keyframes up{from{transform:translateY(18px);opacity:0}}
+.go .deal{animation:deal 1s cubic-bezier(.2,1.25,.35,1) both}
+.go .b .deal{animation-delay:.75s}.go .k .deal{animation-delay:.9s}.go .s .deal{animation-delay:1.05s}
+.go .ph{animation:rise 1.1s cubic-bezier(.2,.8,.2,1) .2s both}
+.go .h-in{animation:up .8s cubic-bezier(.2,.8,.2,1) both}
+.stack{display:none}
+.t{opacity:0;transform:translateY(26px) scale(.97);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i)*45ms)}
+.in .t{opacity:1;transform:none}
+.barf{transform:scaleX(0);transform-origin:left;transition:transform 1.1s cubic-bezier(.2,.8,.2,1) .5s}
+.in .barf{transform:none}
+.ringp{stroke-dashoffset:364.4;transition:stroke-dashoffset 1.6s cubic-bezier(.3,.7,.2,1) .6s}
+.in .ringp{stroke-dashoffset:222.3}
+.sprout{transform:scale(0);transform-origin:75px 92px;transition:transform .6s cubic-bezier(.2,1.5,.4,1) 1.9s}
+.in .sprout{transform:none}
+.fl{display:inline-block;opacity:0;transform:perspective(300px) rotateX(90deg);transition:opacity .4s,transform .6s cubic-bezier(.2,1.2,.4,1);transition-delay:calc(.5s + var(--j)*110ms)}
+.in .fl{opacity:1;transform:none}
+.wd{opacity:0;transform:translateY(10px);transition:opacity .6s,transform .6s;transition-delay:calc(.5s + var(--j)*260ms)}
+.in .wd{opacity:1;transform:none}
+.dot{opacity:.12;transform:scale(.55);transition:opacity .4s,transform .5s cubic-bezier(.2,1.4,.4,1);transition-delay:calc(.5s + var(--j)*80ms)}
+.in .dot{opacity:1;transform:none}
+.face{transform:scale(1.3);opacity:.25;transition:transform .9s cubic-bezier(.2,.8,.2,1) .5s,opacity .6s .5s}
+.face path{stroke:#f3ece3;transition:stroke .4s 1.3s}
+.in .face{transform:none;opacity:1}.in .face path{stroke:#9fd8a8}
+@keyframes sweep{0%{transform:translateY(-34px);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateY(34px);opacity:0}}
+.scanline{position:absolute;left:50%;top:50%;width:64px;margin:-1px 0 0 -32px;height:2px;background:#9fd8a8;box-shadow:0 0 14px #9fd8a8;opacity:0}
+.in .scanline{animation:sweep 1.3s ease-in-out 1s 2 both}
+.pers,.biz{transition:background .5s 1.2s,color .5s 1.2s,box-shadow .5s 1.2s}
+.in .pers{background:#2c211b!important;color:#f3ece3!important}
+.in .biz{background:#f3ece3!important;color:#2c211b!important;box-shadow:0 0 24px rgba(243,236,227,.35)}
+.duoimg{transform:scale(.9);opacity:.3;transition:transform 1.1s cubic-bezier(.2,.8,.2,1) .5s,opacity .8s .5s}
+.in .duoimg{transform:none;opacity:1}
+.ln{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:calc(.5s + var(--j)*280ms)}
+.in .ln{opacity:1;transform:none}
+@keyframes waves{0%,100%{opacity:.35}50%{opacity:1}}
+.in .waves{animation:waves 1s ease-in-out .4s 2}
+.ntf{opacity:0;transform:translateY(-18px) scale(.96);transition:opacity .5s 1.4s,transform .7s cubic-bezier(.2,1.3,.4,1) 1.4s}
+.in .ntf{opacity:1;transform:none}
+.rv{opacity:.25;transform:translateY(14px);transition:opacity 1s,transform 1s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;filter:none;transition:none}.band .w{color:var(--ink);transition:none}.tab .tp,.tab:before,.view .phone img,.cap{transition:none!important}.view .phone img{transform:none!important}}
-@media (prefers-reduced-transparency:reduce){header,.note{background:var(--bg);backdrop-filter:none}}
-@media (max-width:900px){
-  .hero{grid-template-columns:1fr;padding-top:32px}
-  .stage{height:400px;margin-top:170px;border-radius:28px}
-  .stage .phone{--w:240px;margin-bottom:32px}
-  .card{grid-template-columns:1fr;border-radius:28px;min-height:0}
-  .tabs{flex-direction:row;justify-content:flex-start;overflow-x:auto;padding:16px;gap:8px;scrollbar-width:none}
-  .tabs::-webkit-scrollbar{display:none}
-  .tab{flex:none;border:1px solid var(--hair);border-radius:999px;padding:0 16px;min-height:44px;display:flex;align-items:center;background:var(--bg)}
-  .tab:first-child{border-top:1px solid var(--hair)}
-  .tab:before{display:none}
-  .tab .bar{display:block;left:18px;right:18px;top:auto;bottom:7px;width:auto;height:2px;background:rgba(255,255,255,.6);transform:scaleX(0);transform-origin:left;will-change:auto}
-  .tab .th{font-size:15px}.tab .th .l{display:none}.tab .th .s{display:inline}
-  .tab .tp{display:none}
-  .tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink)}
-  .tab[aria-selected="true"] .th{color:#fff}
-  .view{border-left:0;border-top:1px solid var(--hair);height:470px;flex-direction:column;align-items:center;justify-content:flex-start}
-  .dots{display:none}
-  .view .phone{--w:220px;margin-top:4px;margin-bottom:0}
-  .cap{display:block;min-height:calc(15px*1.55*4 + 24px)}
-  .facts{grid-template-columns:1fr}
-  .fact,.fact+.fact{padding:20px 0;border-left:0;border-bottom:1px solid var(--hair)}
-  .faq{grid-template-columns:1fr}
-  .band{padding-top:64px}
+details::details-content{height:0;overflow:clip;transition:height .4s cubic-bezier(.2,.8,.2,1),content-visibility .4s allow-discrete}
+details[open]::details-content{height:auto}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary i{width:12px;height:12px;flex:none;border-right:2px solid #57544e;border-bottom:2px solid #57544e;transform:rotate(45deg) translate(-3px,-3px);transition:transform .35s}
+details[open] summary i{transform:rotate(225deg) translate(-3px,-3px)}
+.btn{transition:transform .2s,box-shadow .3s}.btn:hover{box-shadow:0 0 0 6px rgba(233,184,114,.18),0 10px 30px rgba(233,184,114,.25)}.btn:active{transform:scale(.97)}
+.grid{grid-template-columns:1.5fr 1fr 1fr 1fr 1.5fr;grid-template-rows:300px 230px 230px 260px;grid-template-areas:'pay budg cur goal goal' 'lang big big big looks' 'face big big big duo' 'scan prof pdf noads noads'}
+@media (max-width:1000px){
+.hero{height:860px!important;margin:0 8px!important;border-radius:0 0 32px 32px!important}
+.hero h1{font-size:46px!important}.navlinks{display:none!important}.hero .sub{font-size:16px!important}.fan{display:none}.stack{display:block}.ctaside{display:none}
+.stage{width:230px!important}
+.grid{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:auto;grid-template-areas:'big big' 'pay pay' 'budg goal' 'cur face' 'lang looks' 'duo duo' 'scan pdf' 'prof prof' 'noads noads'}
+.grid>div{min-height:170px}.grid .bigt{height:380px}.grid .bigword{font-size:96px!important}
+.bento{margin:48px 8px 0!important;padding:48px 12px 12px!important;border-radius:32px!important}.bento h2{font-size:36px!important}
+.faq{grid-template-columns:1fr!important;gap:12px!important}.faqcols{grid-template-columns:1fr!important}
+.closing{flex-direction:column!important;align-items:flex-start!important;padding:40px 22px!important;margin:48px 8px 8px!important}.closing h2{font-size:38px!important}
+.wrap{padding:0 20px!important}
 }
-.cap{display:none;transition:opacity .75s cubic-bezier(.4,0,.2,1),transform .75s cubic-bezier(.22,1,.36,1);padding:20px 24px 4px;font-size:15px;color:var(--muted);background:var(--stone)}
-@media (max-width:900px){.cap{display:block}}
-.cap.swap{opacity:0;transform:translateY(6px);transition-duration:.32s,.32s}
-/* iPhone Duo: the cover swings open around the hinge like a book */
-.duo{padding-top:88px}
-.duo-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
-.duo-head p{color:var(--muted);font-size:15px;max-width:380px}
-.duo-card{margin-top:32px;background:var(--stone);border:1px solid var(--hair);border-radius:36px;padding:24px 24px 56px;display:flex;flex-direction:column;align-items:center;gap:40px}
-.seg{display:flex;gap:4px;padding:4px;border:1px solid var(--hair);border-radius:999px;background:var(--bg)}
-.seg button{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:0 20px;border:0;border-radius:999px;background:none;color:var(--muted);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .4s var(--ease),color .4s var(--ease),transform .1s ease-out}
-.seg button:active{transform:scale(.97)}
-.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
-.seg button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.duo-dev{--dw:720px;--t:.9s cubic-bezier(.65,0,.35,1);position:relative;width:var(--dw);height:calc(var(--dw)*.7255);perspective:calc(var(--dw)*3);transform:translateX(-25%);transition:transform var(--t);will-change:transform;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.duo-dev.open{transform:none}   /* slide only, never scale: WebKit re-rasterizes a scaling 3D subtree (start stutter, end sharpen) */
-.duo-dev .half{position:absolute;top:0;left:50%;width:50%;height:100%}
-.duo-dev .r{opacity:0;transition:opacity .14s linear .44s}   /* the base fades in while the cover sweeps 32→96° off it
-   (.32–.46s opening, mirrored .44–.58s closing): invisible around a near-flat cover, no pop, no gap at edge-on */
-.duo-dev.open .r{opacity:1;transition-delay:.32s}
-.duo-dev:before{content:"";position:absolute;left:50%;top:1.8%;bottom:1.8%;width:4px;margin-left:-2px;background:#060607;opacity:0;transition:opacity .14s linear .44s}   /* fills the hairline Safari leaves between the two open halves */
-.duo-dev.open:before{opacity:1;transition-delay:.32s}
-.duo-dev .cover{transform-origin:left center;transform-style:preserve-3d;transition:transform var(--t);will-change:transform}
-.duo-dev.open .cover{transform:rotateY(-180deg)}
-.duo-dev .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.duo-dev .back{transform:rotateY(180deg)}
-.duo-dev img{display:block;pointer-events:none;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
-.duo-dev img{width:100%;height:100%;object-fit:contain;object-position:left center}
-.duo-dev .front img{object-fit:fill}   /* outer frame is ~4% off the open half; match it exactly so nothing peeks */
-.duo-dev .r img,.duo-dev .back img{object-fit:cover}   /* each half of the open screen, no clipping box needed */
-.duo-dev .r img{object-position:right center}
-@media (max-width:820px){.duo-card{padding:16px 16px 40px;border-radius:28px;gap:32px}.duo-dev{--dw:calc(100vw - 82px)}}
-@media (prefers-reduced-motion:reduce){.duo-dev,.duo-dev .cover,.duo-dev .r,.duo-dev:before{transition:none}}
+@media (prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+.go .deal,.go .ph,.go .h-in,.in .waves,.in .scanline{animation:none}
+.t,.barf,.ringp,.sprout,.fl,.wd,.dot,.face,.face path,.duoimg,.ln,.ntf,.rv,.sheen,.topbar,.pers,.biz,.fanwrap,details::details-content{transition:none}
+.hero{--p:0!important}
+}
+@media (min-width:1001px){.grid .bigword{font-size:clamp(140px,13.2vw,190px)!important}}
 </style>
+<noscript><style>.t,.fl,.wd,.dot,.face,.duoimg,.ln,.ntf,.rv,.barf,.sprout{opacity:1!important;transform:none!important}.ringp{stroke-dashoffset:222.3!important}.sheen{background-position:0 0!important}</style></noscript>
 </head>
 <body>
-<header><div class="wrap">
-  <a class="brand" href="./"><img src="assets/img/v1-86ff3b4995f993732fca-9cfdf38b9eba223c.webp" alt="">Prime Capital</a>
-  <a class="btn" href="https://apps.apple.com/app/id6792149434">Download</a>
-</div></header>
+
+<div class="topbar" inert style="background: rgba(29,22,17,.72); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); border: 1px solid rgba(255,255,255,.08); border-radius: 99px; padding: 8px 8px 8px 18px; display: flex; align-items: center; justify-content: space-between; color: #f6efe6; box-shadow: 0 10px 30px rgba(0,0,0,.2)">
+<div style="display: flex; align-items: center; gap: 8px"><img src="assets/img/v1-86ff3b4995f993732fca-9cfdf38b9eba223c.webp" alt="" width="24" height="24" style="border-radius: 7px"><b style="font-size: 15px">Prime Capital</b></div>
+<a href="https://apps.apple.com/app/id6792149434" class="btn" style="background: #f6efe6; color: #2c211b; text-decoration: none; padding: 10px 16px; border-radius: 99px; font-size: 14px; font-weight: 600">Download</a>
+</div>
 
 <main>
-<section class="hero">
-  <div class="rv">
-    <h1>Keep your money in your pocket.</h1>
-    <p class="lede">A personal finance tracker for iPhone that never asks who you are. No account, no server, no ads.</p>
-    <div class="cta"><a href="https://apps.apple.com/app/id6792149434"><img src="assets/img/app-store-badge.svg" alt="Download on the App Store"></a></div>
-  </div>
-  <div class="stage rv">
-    <div class="phone" id="tilt"><img src="assets/img/shot-dashboard-780.webp" alt="Dashboard: net worth, accounts and recent activity"></div>
-  </div>
+<section class="hero go" style="background: radial-gradient(110% 85% at 50% 100%, #4d3627 0%, #2c211b 55%, #1d1611 100%); color: #f6efe6; margin: 0 16px; border-radius: 0 0 44px 44px; height: 980px; overflow: hidden; position: relative">
+<nav style="height: 84px; padding: 0 clamp(18px, 4vw, 64px); display: flex; align-items: center; justify-content: space-between">
+<div style="display: flex; align-items: center; gap: 10px"><a href="./" style="display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none"><img src="assets/img/v1-86ff3b4995f993732fca-9cfdf38b9eba223c.webp" alt="" width="32" height="32" style="border-radius: 9px"><b style="font-size: 18px">Prime Capital</b></a></div>
+<div style="display: flex; align-items: center; gap: 30px; font-size: 15px; color: #cbbfae"><span class="navlinks" style="display: flex; gap: 30px"><a href="#features">Features</a><a href="#duo">iPhone Duo</a><a href="privacy/">Privacy</a><a href="support/">Support</a></span>
+<a href="https://apps.apple.com/app/id6792149434" class="btn" style="background: #f6efe6; color: #2c211b; text-decoration: none; padding: 11px 18px; border-radius: 99px; font-weight: 600">Download</a></div>
+</nav>
+<div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px; padding: 48px 22px 0">
+<span class="h-in" style="animation-delay: .05s; display: inline-flex; align-items: center; gap: 8px; background: rgba(233,184,114,.14); border: 1px solid rgba(233,184,114,.35); color: #f1cf98; padding: 7px 14px; border-radius: 99px; font-size: 14px; font-weight: 600"><b style="background: #e9b872; color: #2c1d07; padding: 2px 8px; border-radius: 99px; font-size: 12px">New</b>Apple Pay logging and savings goals</span>
+<h1 class="h-in" style="animation-delay: .12s; margin: 0; font-size: 88px; line-height: .96; letter-spacing: -.048em; font-weight: 800">All your accounts.<br><span style="color: #e9b872">Only on your iPhone.</span></h1>
+<p class="h-in sub" style="animation-delay: .2s; margin: 0; font-size: 20px; line-height: 1.5; color: #cbbfae; max-width: 600px">Bank, cash, savings and as many more as you need, with budgets, goals and Apple Pay logging built in.</p>
+<div class="h-in" style="animation-delay: .28s; display: flex; align-items: center; gap: 22px"><a href="https://apps.apple.com/app/id6792149434" class="btn" style="display: inline-flex; align-items: center; gap: 10px; background: #f6efe6; color: #2c211b; text-decoration: none; padding: 16px 26px; border-radius: 16px; font-size: 16px; font-weight: 700; min-height: 44px; box-sizing: border-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 4v12M6 10l6 6 6-6M5 20h14"></path></svg>Download on the App Store</a><span class="ctaside" style="font-size: 15px; color: #a89b8a">No account. No server. No ads.</span></div>
+<div class="fanwrap"><div class="stage" style="position: relative; width: 330px; margin-top: 30px">
+<div class="fan"><div class="pos b"><div class="deal" style="--fx: 255px; --fy: -95px; --fr: 10deg"><div style="width: 340px; height: 206px; box-sizing: border-box; border-radius: 24px; padding: 22px; background: linear-gradient(135deg, #4a7be0, #23448f); color: #fff; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 30px 60px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.25)"><div style="display: flex; justify-content: space-between; align-items: center"><b style="font-size: 18px">Bank</b><span style="font-size: 12px; background: rgba(255,255,255,.22); padding: 4px 9px; border-radius: 99px">Default</span></div><b style="font-size: 34px; letter-spacing: -.02em">€9 784,46</b></div></div></div>
+<div class="pos k"><div class="deal" style="--fx: -255px; --fy: -95px; --fr: -10deg"><div style="width: 340px; height: 206px; box-sizing: border-box; border-radius: 24px; padding: 22px; background: linear-gradient(135deg, #35966c, #1f4d3a); color: #fff; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 30px 60px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.25)"><div style="display: flex; justify-content: space-between; align-items: center"><b style="font-size: 18px">Cash</b><span style="font-size: 12px; background: rgba(255,255,255,.22); padding: 4px 9px; border-radius: 99px">Checking</span></div><b style="font-size: 34px; letter-spacing: -.02em">€142,00</b></div></div></div></div>
+<div class="phonepos"><div class="ph"><div style="width: 100%; box-sizing: border-box; padding: 11px; background: #0d0a08; border-radius: 54px; box-shadow: 0 40px 90px rgba(0,0,0,.5), inset 0 0 0 2px #3a302a"><img src="assets/img/shot-home-780.webp" width="780" height="1695" alt="Prime Capital Home screen: net worth, accounts with a savings goal, top spending and recent entries" style="width: 100%; height: auto; display: block; border-radius: 45px"></div></div></div>
+<div class="fan"><div class="pos s"><div class="deal" style="--fx: 0px; --fy: -150px; --fr: 2deg"><div style="width: 340px; height: 206px; box-sizing: border-box; border-radius: 24px; padding: 22px; background: linear-gradient(135deg, #f3cb78, #c98f2e); color: #2c1d07; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 30px 60px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.25)"><div style="display: flex; justify-content: space-between; align-items: center"><b style="font-size: 18px">Savings</b><span style="font-size: 12px; background: rgba(255,255,255,.22); padding: 4px 9px; border-radius: 99px">Goal 39%</span></div><div style="display: flex; flex-direction: column; gap: 8px"><b style="font-size: 34px; letter-spacing: -.02em">€1 180,00</b><div style="height: 7px; border-radius: 4px; background: rgba(44,29,7,.2)"><div class="barf" style="width: 39%; height: 100%; border-radius: 4px; background: #2c1d07; transform: none"></div></div><span style="font-size: 13px">Japan trip - €1 180 of €3 000</span></div></div></div></div></div>
+<div class="stack" style="position: absolute; left: -46px; right: -46px; top: 196px; z-index: 2">
+<div class="deal" style="--fx: 0px; --fy: -90px; --fr: 0deg; animation-delay: 0.75s; position: absolute; left: 0; right: 0; top: calc(0px + var(--p)*0px); height: 170px; box-sizing: border-box; border-radius: 20px; padding: 16px 18px; background: linear-gradient(135deg, #4a7be0, #23448f); color: #fff; box-shadow: 0 -6px 24px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.25)"><div style="display: flex; justify-content: space-between; align-items: center"><div style="display: flex; align-items: center; gap: 8px"><b style="font-size: 16px">Bank</b><span style="font-size: 11px; background: rgba(255,255,255,.22); padding: 3px 8px; border-radius: 99px">Default</span></div><b style="font-size: 18px">€9 784,46</b></div></div><div class="deal" style="--fx: 0px; --fy: -90px; --fr: 0deg; animation-delay: 0.9s; position: absolute; left: 0; right: 0; top: calc(48px + var(--p)*-24px); height: 170px; box-sizing: border-box; border-radius: 20px; padding: 16px 18px; background: linear-gradient(135deg, #35966c, #1f4d3a); color: #fff; box-shadow: 0 -6px 24px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.25)"><div style="display: flex; justify-content: space-between; align-items: center"><div style="display: flex; align-items: center; gap: 8px"><b style="font-size: 16px">Cash</b><span style="font-size: 11px; background: rgba(255,255,255,.22); padding: 3px 8px; border-radius: 99px">Checking</span></div><b style="font-size: 18px">€142,00</b></div></div><div class="deal" style="--fx: 0px; --fy: -90px; --fr: 0deg; animation-delay: 1.05s; position: absolute; left: 0; right: 0; top: calc(96px + var(--p)*-48px); height: 170px; box-sizing: border-box; border-radius: 20px; padding: 16px 18px; background: linear-gradient(135deg, #f3cb78, #c98f2e); color: #2c1d07; box-shadow: 0 -6px 24px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.25)"><div style="display: flex; justify-content: space-between; align-items: center"><div style="display: flex; align-items: center; gap: 8px"><b style="font-size: 16px">Savings</b><span style="font-size: 11px; background: rgba(255,255,255,.22); padding: 3px 8px; border-radius: 99px">Goal 39%</span></div><b style="font-size: 18px">€1 180,00</b></div></div>
+</div>
+</div></div>
+</div>
 </section>
 
-<section class="wrap show">
-  <div class="show-head rv"><div><span class="eyebrow">Inside the app</span><h2 style="margin-top:10px">Eight things, done properly.</h2></div></div>
-  <div class="card rv">
-    <div class="tabs" id="tabs" role="tablist" aria-label="Features"></div>
-    <div class="cap" id="cap"></div>
-    <div class="view"><button type="button" class="pp" id="pp" aria-label="Pause the slideshow"><svg class="i-pause" viewBox="0 0 14 14" aria-hidden="true"><rect x="2.5" y="1.5" width="3" height="11" rx="1"/><rect x="8.5" y="1.5" width="3" height="11" rx="1"/></svg><svg class="i-play" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.5 2.2v9.6a.8.8 0 0 0 1.2.7l8-4.8a.8.8 0 0 0 0-1.4l-8-4.8a.8.8 0 0 0-1.2.7z"/></svg></button><div class="dots" id="dots" aria-hidden="true"></div><div class="phone" id="view" role="tabpanel" aria-labelledby="t0"></div></div>
-  </div>
-  <p class="also rv"><b>Also:</b> Home Screen widgets for one-tap adding, transfers between accounts, recurring entries, ten color designs, nine languages, a layout made for iPhone Duo, and a hide button for your net worth.</p>
+<section id="features" class="bento" style="background: #0b0907; color: #f3ece3; margin: 120px 16px 0; border-radius: 44px; padding: 88px clamp(12px, 4vw, 56px) 56px">
+<h2 class="rv" style="margin: 0 0 48px; text-align: center; font-size: 64px; line-height: 1; letter-spacing: -.045em; font-weight: 800"><span class="chrome">Everything money needs.</span></h2>
+<div class="grid" style="display: grid; gap: 14px"><div class="t" style="--i: 0; grid-area: pay; background: #15110e; border: 1px solid rgba(255,255,255,.06); border-radius: 28px; overflow: hidden; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 24px; box-sizing: border-box; "><span class="waves"><svg class="" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#9fd8a8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="filter: drop-shadow(0 0 18px #9fd8a8)"><path d="M8.5 7.5a6 6 0 0 1 0 9M12 5a9.5 9.5 0 0 1 0 14M15.5 2.5a13 13 0 0 1 0 19M5 10a2.5 2.5 0 0 1 0 4"></path></svg></span><div class="ntf" style="background: rgba(255,253,249,.97); color: #1b1410; border-radius: 18px; padding: 12px 16px; display: flex; align-items: center; gap: 12px; box-shadow: 0 0 40px rgba(111,207,151,.35)"><div style="width: 32px; height: 32px; border-radius: 9px; background: #1f4d3a; color: #fff; display: flex; align-items: center; justify-content: center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></div><div style="display: flex; flex-direction: column"><b style="font-size: 15px">Expense logged</b><span style="font-size: 13px; color: #5c5249">€4,80 - Corner Bakery</span></div></div><span style="font-size: 19px; font-weight: 600; color: #f3ece3; text-align: center; line-height: 1.2">Apple Pay logs itself</span></div><div class="t" style="--i: 1; grid-area: budg; background: #15110e; border: 1px solid rgba(255,255,255,.06); border-radius: 28px; overflow: hidden; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 24px; box-sizing: border-box; "><div style="display: flex; flex-direction: column; gap: 14px"><div style="width: 150px; height: 14px; border-radius: 7px; background: rgba(255,255,255,.08)"><div class="barf" style="width: 100%; height: 14px; border-radius: 7px; background: #8b7cf0; box-shadow: 0 0 22px #8b7cf0"></div></div><div style="width: 150px; height: 14px; border-radius: 7px; background: rgba(255,255,255,.08)"><div class="barf" style="width: 18%; height: 14px; border-radius: 7px; background: #f0a35e; box-shadow: 0 0 22px #f0a35e"></div></div><div style="width: 150px; height: 14px; border-radius: 7px; background: rgba(255,255,255,.08)"><div class="barf" style="width: 16%; height: 14px; border-radius: 7px; background: #6fcf97; box-shadow: 0 0 22px #6fcf97"></div></div></div><span style="font-size: 19px; font-weight: 600; color: #f3ece3; text-align: center; line-height: 1.2">Top spending</span></div><div class="t" style="--i: 2; grid-area: cur; background: #15110e; border: 1px solid rgba(255,255,255,.06); border-radius: 28px; overflow: hidden; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 24px; box-sizing: border-box; "><div style="display: flex; gap: 10px; font-size: 40px; font-weight: 700; line-height: 1; white-space: nowrap"><span class="fl gold" style="--j: 0">€</span><span class="fl gold" style="--j: 1">$</span><span class="fl gold" style="--j: 2">£</span><span class="fl gold" style="--j: 3">¥</span><span class="fl gold" style="--j: 4">֏</span></div><span style="font-size: 19px; font-weight: 600; color: #f3ece3; text-align: center; line-height: 1.2">25 currencies</span></div><div class="t" style="--i: 3; grid-area: goal; background: #15110e; border: 1px solid rgba(255,255,255,.06); border-radius: 28px; overflow: hidden; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 24px; box-sizing: border-box; "><svg width="150" height="150" viewBox="0 0 150 150" aria-hidden="true" style="filter: drop-shadow(0 0 22px rgba(233,184,114,.55))"><circle cx="75" cy="75" r="58" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="14"></circle><circle class="ringp" cx="75" cy="75" r="58" fill="none" stroke="#e9b872" stroke-width="14" stroke-linecap="round" stroke-dasharray="364.4" transform="rotate(-90 75 75)"></circle><path class="sprout" d="M75 92V70M75 70c0-8 7-12 14-12 0 7-6 12-14 12zM75 76c0-6-5-10-11-10 0 6 5 10 11 10z" stroke="#9fd8a8" stroke-width="3" fill="none" stroke-linecap="round"></path><text x="75" y="128" text-anchor="middle" font-size="15" font-weight="700" fill="#e9b872">39%</text></svg><span style="font-size: 19px; font-weight: 600; color: #f3ece3; text-align: center; line-height: 1.2">Savings goals</span></div><div class="t" style="--i: 4; grid-area: lang; background: #15110e; border: 1px solid rgba(255,255,255,.06); border-radius: 28px; overflow: hidden; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 24px; box-sizing: border-box; "><div style="display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 38px; font-weight: 700; line-height: 1.1; letter-spacing: -.02em"><span lang="de" class="wd chrome" style="--j: 0">Hallo</span><span lang="fr" class="wd chrome" style="--j: 1">Bonjour</span><span lang="hy" class="wd gold" style="--j: 2">Բարեւ</span></div><span style="font-size: 19px; font-weight: 600; color: #f3ece3; text-align: center; line-height: 1.2">9 languages</span></div><div class="t bigt" style="--i: 5; grid-area: big; background: #15110e; border: 1px solid rgba(255,255,255,.06); border-radius: 28px; overflow: hidden; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 24px; box-sizing: border-box; padding: 0; justify-content: flex-start"><div style="position: absolute; inset: 0; background: radial-gradient(60% 55% at 50% 55%, rgba(233,184,114,.22), transparent 70%)"></div><b class="sheen bigword" style="position: relative; display: block; margin-top: 26px; text-align: center; font-size: 190px; line-height: 1; font-weight: 800; letter-spacing: -.06em">Private.</b><div class="par" style="position: absolute; left: 50%; top: 58%; margin-left: -155px; will-change: transform"><div style="transform: rotate(-6deg)"><div style="width: 290px; padding: 10px; background: #0d0a08; border-radius: 48px; box-sizing: content-box; box-shadow: 0 40px 90px rgba(0,0,0,.5), inset 0 0 0 2px #3a302a"><img src="assets/img/shot-home-780.webp" width="780" height="1695" alt="Prime Capital Home screen: net worth, accounts with a savings goal, top spending and recent entries" style="width: 100%; height: auto; display: block; border-radius: 39px"></div></div></div></div><div class="t" style="--i: 6; grid-area: looks; background: #15110e; border: 1px solid rgba(255,255,255,.06); border-radius: 28px; overflow: hidden; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 24px; box-sizing: border-box; "><div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 200px"><span class="dot" style="--j: 0; width: 30px; height: 30px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.45), #6b4a35 55%); box-shadow: 0 0 16px #6b4a35"></span><span class="dot" style="--j: 1; width: 30px; height: 30px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.45), #6b1d2e 55%); box-shadow: 0 0 16px #6b1d2e"></span><span class="dot" style="--j: 2; width: 30px; height: 30px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.45), #1f4d3a 55%); box-shadow: 0 0 16px #1f4d3a"></span><span class="dot" style="--j: 3; width: 30px; height: 30px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.45), #23448f 55%); box-shadow: 0 0 16px #23448f"></span><span class="dot" style="--j: 4; width: 30px; height: 30px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.45), #3a3a3c 55%); box-shadow: 0 0 16px #3a3a3c"></span><span class="dot" style="--j: 5; width: 30px; height: 30px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.45), #8a6d1f 55%); box-shadow: 0 0 16px #8a6d1f"></span><span class="dot" style="--j: 6; width: 30px; height: 30px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.45), #5a3e7a 55%); box-shadow: 0 0 16px #5a3e7a"></span><span class="dot" style="--j: 7; width: 30px; height: 30px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.45), #2f6f73 55%); box-shadow: 0 0 16px #2f6f73"></span><span class="dot" style="--j: 8; width: 30px; height: 30px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.45), #9a3d2a 55%); box-shadow: 0 0 16px #9a3d2a"></span><span class="dot" style="--j: 9; width: 30px; height: 30px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.45), #d8cfbf 55%); box-shadow: 0 0 16px #d8cfbf"></span></div><span style="font-size: 19px; font-weight: 600; color: #f3ece3; text-align: center; line-height: 1.2">10 colour designs</span></div><div class="t" style="--i: 7; grid-area: face; background: #15110e; border: 1px solid rgba(255,255,255,.06); border-radius: 28px; overflow: hidden; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 24px; box-sizing: border-box; "><svg class="face" width="92" height="92" viewBox="0 0 24 24" fill="none" stroke="#9fd8a8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="filter: drop-shadow(0 0 18px #9fd8a8)"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M9 9v1.5M15 9v1.5M12 9v4h-1M9 16c1.7 1.3 4.3 1.3 6 0"></path></svg><span style="font-size: 19px; font-weight: 600; color: #f3ece3; text-align: center; line-height: 1.2">Face ID lock</span></div><div id="duo" class="t" style="--i: 8; grid-area: duo; background: #15110e; border: 1px solid rgba(255,255,255,.06); border-radius: 28px; overflow: hidden; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 24px; box-sizing: border-box; "><img class="duoimg" src="assets/img/duo-open.webp" width="1640" height="1190" loading="lazy" decoding="async" alt="Prime Capital on iPhone Duo, open" style="width: 100%; flex: 1; min-height: 0; object-fit: contain"><span style="font-size: 19px; font-weight: 600; color: #f3ece3; text-align: center; line-height: 1.2">Made for iPhone Duo</span></div><div class="t" style="--i: 9; grid-area: scan; background: #15110e; border: 1px solid rgba(255,255,255,.06); border-radius: 28px; overflow: hidden; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 24px; box-sizing: border-box; "><div style="position: relative"><svg class="" width="84" height="84" viewBox="0 0 24 24" fill="none" stroke="#f3ece3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="filter: drop-shadow(0 0 18px #f3ece3)"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"></path></svg><i class="scanline"></i></div><span style="font-size: 19px; font-weight: 600; color: #f3ece3; text-align: center; line-height: 1.2">Scan receipts</span></div><div class="t" style="--i: 10; grid-area: prof; background: #15110e; border: 1px solid rgba(255,255,255,.06); border-radius: 28px; overflow: hidden; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 24px; box-sizing: border-box; "><div style="display: flex; flex-direction: column; align-items: center; gap: 10px"><span class="pers" style="padding: 12px 18px; border-radius: 99px; background: #f3ece3; color: #2c211b; font-size: 17px; font-weight: 700">Personal</span><span class="biz" style="padding: 12px 18px; border-radius: 99px; background: #2c211b; color: #f3ece3; font-size: 17px; font-weight: 700">Business</span></div><span style="font-size: 19px; font-weight: 600; color: #f3ece3; text-align: center; line-height: 1.2">Profiles</span></div><div class="t" style="--i: 11; grid-area: pdf; background: #15110e; border: 1px solid rgba(255,255,255,.06); border-radius: 28px; overflow: hidden; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 24px; box-sizing: border-box; "><svg class="" width="84" height="84" viewBox="0 0 24 24" fill="none" stroke="#e9b872" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="filter: drop-shadow(0 0 18px #e9b872)"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5M9 13h6M9 17h4"></path></svg><span style="font-size: 19px; font-weight: 600; color: #f3ece3; text-align: center; line-height: 1.2">PDF reports and import</span></div><div class="t" style="--i: 12; grid-area: noads; background: #15110e; border: 1px solid rgba(255,255,255,.06); border-radius: 28px; overflow: hidden; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 24px; box-sizing: border-box; "><div style="display: flex; flex-direction: column; align-items: center; line-height: .98; font-weight: 800; letter-spacing: -.045em; font-size: 52px"><span class="ln chrome" style="--j: 0">No account.</span><span class="ln chrome" style="--j: 1">No server.</span><span class="ln gold" style="--j: 2">No ads.</span></div></div></div>
 </section>
 
-<section class="wrap duo" aria-labelledby="duo-h">
-  <div class="duo-head rv"><div><span class="eyebrow">iPhone Duo</span><h2 id="duo-h" style="margin-top:10px">Made for iPhone Duo.</h2></div><p>Closed, it is the app you know. Open it and every tab spreads across the inner display, in two columns where it helps.</p></div>
-  <div class="duo-card rv">
-    <div class="seg" role="group" aria-label="iPhone Duo"><button type="button" aria-pressed="true" data-open="0">Closed</button><button type="button" aria-pressed="false" data-open="1">Open</button></div>
-    <div class="duo-dev" id="duo" role="img" aria-label="Prime Capital on iPhone Duo, closed">
-      <div class="half r"><img src="assets/img/duo-open.webp" alt="" decoding="async"></div>
-      <div class="half cover"><div class="face front"><img src="assets/img/duo-closed.webp" alt="" decoding="async"></div><div class="face back"><img src="assets/img/duo-open.webp" alt="" decoding="async"></div></div>
-    </div>
-  </div>
+<div class="wrap" style="padding: 0 80px">
+<section class="faq rv" style="margin-top: 120px; display: grid; grid-template-columns: 380px 1fr; gap: 64px; align-items: start">
+<h2 style="margin: 0; font-size: 48px; line-height: 1.02; letter-spacing: -.035em">Quick answers</h2>
+<div class="faqcols" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; align-items: start"><details style="border-top: 1px solid #e2ddd2; padding: 10px 0"><summary><b style="font-size: 17px">Do I need an account?</b><i></i></summary><p style="margin: 6px 0 12px; font-size: 15px; line-height: 1.55; color: #57544e">No. Download it and start. There is nothing to sign up for.</p></details><details style="border-top: 1px solid #e2ddd2; padding: 10px 0"><summary><b style="font-size: 17px">Where is my data?</b><i></i></summary><p style="margin: 6px 0 12px; font-size: 15px; line-height: 1.55; color: #57544e">On your iPhone. If you turn sync on, it is backed up to your own private iCloud, which we never see.</p></details><details style="border-top: 1px solid #e2ddd2; padding: 10px 0"><summary><b style="font-size: 17px">How does Apple Pay logging work?</b><i></i></summary><p style="margin: 6px 0 12px; font-size: 15px; line-height: 1.55; color: #57544e">After a 2-step setup, paying with Apple Pay adds the expense automatically. If Wallet doesn't send the amount, you're asked for it.</p></details><details style="border-top: 1px solid #e2ddd2; padding: 10px 0"><summary><b style="font-size: 17px">Can I save toward a goal?</b><i></i></summary><p style="margin: 6px 0 12px; font-size: 15px; line-height: 1.55; color: #57544e">Yes. Set a savings goal on an account from Edit Account. Progress shows on the account card and the Dashboard.</p></details><details style="border-top: 1px solid #e2ddd2; padding: 10px 0"><summary><b style="font-size: 17px">Can I keep a backup myself?</b><i></i></summary><p style="margin: 6px 0 12px; font-size: 15px; line-height: 1.55; color: #57544e">Yes. Save a local copy from Data and Reports, protect it with a password if you like, and restore from it later. It includes every profile.</p></details><details style="border-top: 1px solid #e2ddd2; padding: 10px 0"><summary><b style="font-size: 17px">Can I bring my bank's data in?</b><i></i></summary><p style="margin: 6px 0 12px; font-size: 15px; line-height: 1.55; color: #57544e">Yes. Import an OFX, QFX or CSV export and match its columns in a few taps.</p></details><details style="border-top: 1px solid #e2ddd2; padding: 10px 0"><summary><b style="font-size: 17px">Can the app remind me?</b><i></i></summary><p style="margin: 6px 0 12px; font-size: 15px; line-height: 1.55; color: #57544e">Yes: daily, a few times a week, weekly or on payday.</p></details><details style="border-top: 1px solid #e2ddd2; padding: 10px 0"><summary><b style="font-size: 17px">Which languages?</b><i></i></summary><p style="margin: 6px 0 12px; font-size: 15px; line-height: 1.55; color: #57544e">English, German, Spanish, French, Italian, Dutch, Portuguese, Russian and Armenian.</p></details></div>
+</section>
+</div>
+
+<section class="closing" style="background: radial-gradient(110% 85% at 50% 100%, #4d3627 0%, #2c211b 55%, #1d1611 100%); color: #f6efe6; margin: 120px 16px 16px; border-radius: 44px; padding: 80px; display: flex; justify-content: space-between; align-items: flex-end; gap: 32px">
+<h2 class="rv" style="margin: 0; font-size: 72px; line-height: .98; letter-spacing: -.045em">Start in a minute.<br><span style="color: #e9b872">Keep it to yourself.</span></h2>
+<div style="display: flex; flex-direction: column; gap: 14px"><a href="https://apps.apple.com/app/id6792149434" class="btn" style="display: inline-flex; align-items: center; gap: 10px; background: #f6efe6; color: #2c211b; text-decoration: none; padding: 16px 26px; border-radius: 16px; font-size: 16px; font-weight: 700; min-height: 44px; box-sizing: border-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 4v12M6 10l6 6 6-6M5 20h14"></path></svg>Download on the App Store</a><nav aria-label="Follow along" style="display: flex; gap: 10px; flex-wrap: wrap"><a class="pill" href="https://www.instagram.com/primecapitalapp" target="_blank" rel="noopener noreferrer">Instagram</a><a class="pill" href="https://www.linkedin.com/company/prime-capital-finance" target="_blank" rel="noopener noreferrer">LinkedIn</a></nav></div>
 </section>
 
-<section class="wrap band">
-  <p class="big" id="tag"></p>
-  <div class="facts rv">
-    <div class="fact"><b>No server</b><span>Your data lives on your iPhone, and in your own iCloud if you choose.</span></div>
-    <div class="fact"><b>No ads</b><span>No analytics and no third party SDKs of any kind.</span></div>
-  </div>
-</section>
-
-<section class="wrap faqs">
-  <h2 class="rv">Quick answers</h2>
-  <div class="faq rv">
-    <div class="col">
-      <details><summary>Do I need an account?</summary><p>No. Download it and start. There is nothing to sign up for.</p></details>
-      <details><summary>Where is my data?</summary><p>On your iPhone. If you turn sync on, it is backed up to your own private iCloud, which we never see.</p></details>
-      <details><summary>What happens to a scanned receipt?</summary><p>It is read on your iPhone to fill in the amount, date and category. It is never stored.</p></details>
-      <details><summary>Can I set a budget?</summary><p>Yes. Give any category a monthly spending limit. If an entry takes you over it, the app tells you and lets you raise the limit for just this month or for good.</p></details>
-    </div>
-    <div class="col">
-      <details><summary>Can I bring my bank's data in?</summary><p>Yes. Import an OFX, QFX or CSV export and match its columns in a few taps.</p></details>
-      <details><summary>Can I keep a backup myself?</summary><p>Yes. Save a local copy from Data and Reports and restore from it later. It includes every profile.</p></details>
-      <details><summary>Can I keep personal and business apart?</summary><p>Yes. Add a profile for each, with its own accounts, categories, budgets and look. Switch from the top of the dashboard, and pick which one opens first.</p></details>
-      <details><summary>Which languages?</summary><p>English, German, Spanish, French, Italian, Dutch, Portuguese, Russian and Armenian.</p></details>
-    </div>
-  </div>
-</section>
-
-<section class="end"><div class="wrap">
-  <h2 class="rv">Nine languages. 25&nbsp;currencies. One iPhone.</h2>
-  <div class="cta rv"><a href="https://apps.apple.com/app/id6792149434"><img src="assets/img/app-store-badge.svg" alt="Download on the App Store"></a></div>
-  <nav class="follow rv" aria-label="Follow along"><span>Follow along</span>
-    <a href="https://www.instagram.com/primecapitalapp" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5v.01"/></svg>Instagram</a>
-    <a href="https://www.linkedin.com/company/prime-capital-finance" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.5v.01M12 17v-6.5M12 13.5a3 3 0 0 1 6 0V17"/></svg>LinkedIn</a>
-  </nav>
-</div></section>
 </main>
-
-<footer><div class="wrap"><span>© 2026 Prime Capital</span>
-  <nav><a href="privacy/">Privacy</a><a href="terms/">Terms</a><a href="support/">Support</a></nav></div></footer>
+<footer style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 8px 40px 32px; font-size: 14px; color: #67655f"><span>© 2026 Prime Capital</span><nav aria-label="Legal" style="display: flex; gap: 20px"><a href="privacy/">Privacy</a><a href="terms/">Terms</a><a href="support/">Support</a></nav></footer>
 
 <script>
-(function(){
-  var IMG='assets/img/';
-  var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-
-  /* hero: critically damped spring toward the pointer */
-  var el=document.getElementById('tilt');
-  if(!rm&&matchMedia('(hover:hover)').matches){
-    var tx=0,ty=0,x=0,y=0,vx=0,vy=0,raf=0,last=0;
-    var step=function(t){
-      var dt=Math.min(.032,(t-last)/1000||.016);last=t;var k=120,c=2*Math.sqrt(k);
-      vx+=(-k*(x-tx)-c*vx)*dt;vy+=(-k*(y-ty)-c*vy)*dt;x+=vx*dt;y+=vy*dt;
-      el.style.transform='perspective(1200px) rotateY('+x.toFixed(2)+'deg) rotateX('+(-y).toFixed(2)+'deg)';
-      raf=(Math.abs(x-tx)+Math.abs(y-ty)+Math.abs(vx)+Math.abs(vy)>.01)?requestAnimationFrame(step):0;
-    };
-    var heroVis=true;
-    new IntersectionObserver(function(es){heroVis=es[0].isIntersecting}).observe(document.querySelector('.stage'));
-    addEventListener('pointermove',function(e){
-      if(!heroVis)return;
-      tx=(e.clientX/innerWidth-.5)*10;ty=(e.clientY/innerHeight-.5)*8;
-      if(!raf){last=performance.now();raf=requestAnimationFrame(step)}
-    },{passive:true});
-  }
-
-  /* showcase */
-  var SHORT=["Add","Accounts","Currency","Statistics","Budgets","Profiles","Reports","Lock"];
-  var F=[
-   ["shot-add-expense","Add an entry in a few taps","Expense or income, an account, a category. Or scan a receipt and let it fill in the amount, date and category.","New expense screen with a Scan button"],
-   ["shot-accounts","Every account, its own character","Pick an icon and a color for each, then see income, expenses and entry count at a glance.","Accounts screen"],
-   ["feature-currency","25 currencies, one tap for the rate","Add an account in any of them and fetch that day's exchange rate. Never type one in by hand.","Account with a currency and live rate"],
-   ["shot-statistics","See where it actually went","Spent, income and net against last month, your biggest category in plain words, and a bar that breaks it down.","Statistics screen"],
-   ["feature-budgets","A limit for every category","Set a monthly limit for any category. Go over it and the app tells you, then lets you raise it for just this month or for good.","Budgets screen with monthly limits per category"],
-   ["feature-profiles","Personal and business, kept apart","Each profile keeps its own accounts, categories, budgets and look. Switch between them from the dashboard.","Profiles screen with Personal and Business"],
-   ["feature-reports","Reports out, statements in","A designed PDF, OFX, QFX or CSV imports, and a local backup you can restore whenever you need it.","Data and reports screen"],
-   ["feature-lockscreen","Locked until you open it","Face ID or a PIN keeps the app closed. Pick up to four lock screen shortcuts; each one still asks for Face ID first.","Lock screen"]
-  ];
-  var tabs=document.getElementById('tabs'),view=document.getElementById('view'),cap=document.getElementById('cap'),cur=0;
-  tabs.innerHTML=F.map(function(f,i){
-    return '<button type="button" class="tab" role="tab" id="t'+i+'" aria-controls="view" aria-selected="'+(i===0)+'" tabindex="'+(i?-1:0)+'"><span class="th"><span class="l">'+f[1]+'</span><span class="s">'+SHORT[i]+'</span></span><span class="tp">'+f[2]+'</span><i class="bar"></i></button>';
-  }).join('');
-  view.innerHTML=F.map(function(f,i){return '<img decoding="async" class="'+(i?'':'on')+'"'+(i?' aria-hidden="true"':'')+' src="'+IMG+f[0]+'-780.webp" alt="'+f[3]+'">'}).join('');
-  cap.textContent=F[0][2];
-  var dots=document.getElementById('dots');
-  dots.innerHTML=F.map(function(f,i){return '<button type="button" tabindex="-1" aria-current="'+(i===0)+'"></button>'}).join('');   // mouse shortcut only: the tabs are the accessible control
-  var db=[].slice.call(dots.querySelectorAll('button'));
-  var tb=[].slice.call(tabs.querySelectorAll('.tab')),im=[].slice.call(view.querySelectorAll('img'));
-  im.forEach(function(p){p.draggable=false});
-  var zTop=2,DUR=4500,anim=null,hold={hover:false,focus:false,touch:false,vis:false,hid:document.hidden};
-  var auto=!rm,card=document.querySelector('.card');
-  if(!auto)card.classList.add('noauto');
-  // phone width: the chips scroll sideways, so keep the selected one in view (never scrolls the page itself)
-  function centerTab(i){
-    if(tabs.scrollWidth<=tabs.clientWidth+1)return;
-    var b=tb[i],tr=tabs.getBoundingClientRect(),br=b.getBoundingClientRect();
-    var x=tabs.scrollLeft+(br.left-tr.left)-(tabs.clientWidth-br.width)/2;
-    if(!rm&&window.CSS&&CSS.supports('scroll-behavior','smooth'))tabs.scrollTo({left:x,behavior:'smooth'});
-    else tabs.scrollLeft=x;
-  }
-  function go(i,focus){
-    i=(i+F.length)%F.length;cur=i;start();centerTab(i);
-    tb.forEach(function(b,k){b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1});
-    im.forEach(function(p,k){p.classList.toggle('on',k===i);p.toggleAttribute('aria-hidden',k!==i)});
-    view.setAttribute('aria-labelledby','t'+i);
-    im[i].style.zIndex=++zTop; // newest always on top, so each dissolve starts from the screen you were just on
-    db.forEach(function(d,k){d.setAttribute('aria-current',k===i)});
-    cap.classList.add('swap');
-    clearTimeout(go.c);go.c=setTimeout(function(){cap.textContent=F[i][2];cap.classList.remove('swap')},rm?0:320);
-    if(focus)tb[i].focus({preventScroll:true});
-  }
-  var pp=document.getElementById('pp');
-  function setAuto(on){
-    auto=on;card.classList.toggle('noauto',!on);
-    pp.setAttribute('aria-label',on?'Pause the slideshow':'Play the slideshow');
-    if(on){start()}else{if(anim){anim.cancel();anim=null}clearTimeout(timer);timer=0}
-  }
-  pp.addEventListener('click',function(){
-    if(!auto){hold.hover=false;hold.touch=false;clearTimeout(hold.tt)}   // pressing play means play now, even with the pointer on the card
-    setAuto(!auto);
-  });
-  function pick(i,focus){if(auto)setAuto(false);go(i,focus)}   // the visitor took over: autoplay stays off until they press play
-  dots.addEventListener('click',function(e){var b=e.target.closest('button');if(b)pick(db.indexOf(b))});
-  var px=null;
-  view.addEventListener('pointerdown',function(e){px=e.clientX});
-  view.addEventListener('pointerup',function(e){
-    if(px===null)return;var dx=e.clientX-px;px=null;
-    if(dx<-40)pick(cur+1);else if(dx>40)pick(cur-1);else pick(cur+1);
-  });
-  view.addEventListener('pointercancel',function(){px=null});
-  view.addEventListener('dragstart',function(e){e.preventDefault()});
-  function held(){return hold.hover||hold.focus||hold.touch||hold.hid||!hold.vis}
-  // autoplay: a plain timer decides when to advance (it keeps working however a browser treats animations);
-  // the progress line is only the visual, kept in step by pausing and resuming together
-  var timer=0,t0=0,left=DUR;
-  function arm(){clearTimeout(timer);t0=performance.now();timer=setTimeout(function(){timer=0;go(cur+1)},left)}
-  function start(){
-    if(anim){anim.cancel();anim=null}
-    clearTimeout(timer);timer=0;left=DUR;
-    if(!auto)return;
-    var ax=matchMedia('(max-width:900px)').matches?'scaleX':'scaleY';
-    anim=tabs.querySelectorAll('.bar')[cur].animate([{transform:ax+'(0)'},{transform:ax+'(1)'}],{duration:DUR,easing:'linear',fill:'forwards'});
-    if(held())anim.pause();else arm();
-  }
-  function applyHold(){
-    if(!auto)return;
-    if(held()){
-      if(timer){clearTimeout(timer);timer=0;left=Math.max(0,left-(performance.now()-t0))}
-      if(anim)anim.pause();
-    }else if(!timer){
-      if(anim)anim.play();
-      arm();
+(() => {
+  const rm = matchMedia('(prefers-reduced-motion: reduce)');
+  const hero = document.querySelector('.hero'), bar = document.querySelector('.topbar');
+  const par = document.querySelector('.par'), big = document.querySelector('.bigt'), fan = document.querySelector('.fanwrap');
+  let raf = 0, shown = false;
+  const tick = () => {
+    raf = 0;
+    const r = hero.getBoundingClientRect();
+    hero.style.setProperty('--p', rm.matches ? 0 : Math.min(1, Math.max(0, -r.top / (r.height * 0.55))).toFixed(3));
+    const show = r.bottom < 80;
+    if (show !== shown) { shown = show; bar.classList.toggle('show', show); bar.inert = !show; }
+    if (!rm.matches) {
+      const b = big.getBoundingClientRect();
+      par.style.transform = 'translateY(' + ((b.top + b.height / 2 - innerHeight / 2) * 0.12).toFixed(1) + 'px)';
     }
-  }
-  function touchRelease(ms){clearTimeout(hold.tt);hold.tt=setTimeout(function(){hold.touch=false;applyHold()},ms)}
-  card.addEventListener('pointerdown',function(e){
-    if(e.pointerType!=='touch')return;
-    hold.touch=true;clearTimeout(hold.tt);applyHold();
-  });
-  card.addEventListener('pointerup',function(e){if(e.pointerType==='touch')touchRelease(6000)});
-  card.addEventListener('pointercancel',function(e){if(e.pointerType==='touch')touchRelease(1500)}); // the browser took over to scroll
-  card.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'){hold.hover=true;applyHold()}});
-  card.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'){hold.hover=false;applyHold()}});
-  // only keyboard focus pauses; a mouse click leaves focus on the button, which must not freeze autoplay
-  card.addEventListener('focusin',function(e){hold.focus=!!(e.target.matches&&e.target.matches(':focus-visible'));applyHold()});
-  card.addEventListener('focusout',function(){hold.focus=false;applyHold()});
-  document.addEventListener('visibilitychange',function(){hold.hid=document.hidden;applyHold()});
-  new IntersectionObserver(function(es){es.forEach(function(e){hold.vis=e.isIntersecting;applyHold()})},{threshold:.35}).observe(card);
-  start();
-  // decode every screenshot up front so the first switch to each one never hitches
-  (function warm(k){
-    if(k>=im.length||!im[k].decode)return;
-    im[k].decode().catch(function(){}).then(function(){
-      (window.requestIdleCallback||function(f){setTimeout(f,120)})(function(){warm(k+1)});
-    });
-  })(0);
-  tabs.addEventListener('click',function(e){
-    var b=e.target.closest?e.target.closest('.tab'):null;
-    if(b)pick(tb.indexOf(b));
-  });
-  tabs.addEventListener('keydown',function(e){
-    if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();pick(cur+1,true)}
-    if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();pick(cur-1,true)}
-    if(e.key==='Home'){e.preventDefault();pick(0,true)}
-    if(e.key==='End'){e.preventDefault();pick(F.length-1,true)}
-  });
-
-  /* FAQ: smooth, interruptible unfold */
-  var OPEN='cubic-bezier(.16,1,.3,1)',SHUT='cubic-bezier(.3,0,.2,1)';
-  document.querySelectorAll('.faq details').forEach(function(d){
-    var sm=d.querySelector('summary'),ans=d.querySelector('p');
-    sm.addEventListener('click',function(e){
-      e.preventDefault();
-      var now=performance.now();
-      if(now-(d._t||0)<280)return;   // double-tap or ghost click: don't undo what was just done
-      d._t=now;
-      if(rm){d.open=!d.open;return}
-      var from=d.offsetHeight;                       // live height, even mid animation
-      if(d._a){d._a.cancel();d._a=null}
-      var border=d.offsetHeight-d.clientHeight, shut=sm.offsetHeight+border;
-      var closing=d.open&&!d.classList.contains('closing'), to;
-      d.style.overflow='hidden';
-      if(closing){d.classList.add('closing');to=shut}
-      else{d.classList.remove('closing');d.open=true;to=d.offsetHeight}
-      var a=d._a=d.animate([{height:from+'px'},{height:to+'px'}],{duration:closing?460:640,easing:closing?SHUT:OPEN,fill:'forwards'});
-      ans.animate(closing?[{opacity:1},{opacity:0}]:[{opacity:0,transform:'translateY(-6px)'},{opacity:1,transform:'none'}],
-                  {duration:closing?220:420,easing:closing?SHUT:OPEN,fill:'both'});
-      a.onfinish=function(){
-        if(closing){d.open=false;d.classList.remove('closing')}
-        d.style.overflow='';a.cancel();d._a=null;
-        ans.getAnimations().forEach(function(x){x.cancel()});
-      };
-    });
-  });
-
-  /* iPhone Duo: opens once on first view, then follows the switch or a tap */
-  var duo=document.getElementById('duo'),seg=document.querySelectorAll('.seg button'),duoTouched=false;
-  var setDuo=function(open){
-    duo.classList.toggle('open',open);
-    seg.forEach(function(b){b.setAttribute('aria-pressed',String((b.dataset.open==='1')===open))});
-    duo.setAttribute('aria-label','Prime Capital on iPhone Duo, '+(open?'open':'closed'));
   };
-  seg.forEach(function(b){b.addEventListener('click',function(){duoTouched=true;setDuo(b.dataset.open==='1')})});
-  duo.addEventListener('click',function(){duoTouched=true;setDuo(!duo.classList.contains('open'))});
-  var duoReady=Promise.all([].map.call(duo.querySelectorAll('img'),function(i){return i.decode?i.decode().catch(function(){}):Promise.resolve()}));
-  new IntersectionObserver(function(es,o){if(es[0].isIntersecting){o.disconnect();duoReady.then(function(){setTimeout(function(){if(!duoTouched)setDuo(true)},600)})}},{threshold:.6}).observe(duo);
-
-  /* statement, revealed word by word */
-  var t=document.getElementById('tag');
-  t.innerHTML=['Nothing to sign up for.','Nothing to hand over.'].map(function(l){
-    return '<span style="display:block">'+l.split(' ').map(function(w){return '<span class="w">'+w+'</span>'}).join(' ')+'</span>';
-  }).join('');
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{rootMargin:'0px 0px -30% 0px'});
-  t.querySelectorAll('.w').forEach(function(w){io.observe(w)});
-  var rv=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');rv.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px'});
-  document.querySelectorAll('.rv').forEach(function(n){rv.observe(n)});
+  const onScroll = () => { if (!raf) raf = requestAnimationFrame(tick); };
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  hero.addEventListener('pointermove', (e) => {
+    if (rm.matches || innerWidth < 1000 || e.pointerType !== 'mouse') return;
+    fan.style.setProperty('--rx', ((e.clientX / innerWidth - .5) * 8).toFixed(2) + 'deg');
+    fan.style.setProperty('--ry', ((.5 - e.clientY / innerHeight) * 6).toFixed(2) + 'deg');
+  });
+  hero.addEventListener('pointerleave', () => { fan.style.setProperty('--rx', '0deg'); fan.style.setProperty('--ry', '0deg'); });
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.18 });
+  document.querySelectorAll('.bento, .rv, .bigt').forEach((el) => io.observe(el));
+  tick();
 })();
 </script>
 </body>

@@ -76,6 +76,7 @@ def fix_seo_meta(html: str, page: str) -> str:
 # composites with a baked-in wordmark/caption, not AppLaunchFlow's generic
 # stock mockups) -- actual Prime Capital screens, full-bleed inside the frame
 PHONE_SHOTS = [
+    ("shot-home.webp", "Home: net worth, accounts with a savings goal, top spending and recent entries"),
     ("shot-dashboard.webp", "Dashboard: net worth, accounts, and recent activity"),
     ("shot-accounts.webp", "Accounts screen with income, expenses, and transaction counts"),
     ("shot-transfer.webp", "Transfer screen moving funds between accounts"),
@@ -356,7 +357,7 @@ def home_seo() -> str:
         f'<meta name="apple-itunes-app" content="app-id={APP_STORE_ID}">',
         f'<link rel="icon" href="{LOGO_IMG}">',
         f'<link rel="apple-touch-icon" href="{LOGO_IMG}">',
-        '<link rel="preload" as="image" href="assets/img/shot-dashboard-780.webp">',
+        '<link rel="preload" as="image" href="assets/img/shot-home-780.webp" fetchpriority="high">',
         '<meta property="og:type" content="website">',
         '<meta property="og:site_name" content="Prime Capital">',
         f'<meta property="og:title" content="{title}">',
