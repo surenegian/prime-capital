@@ -58,36 +58,37 @@ a{color:#e9b872}
 .stack{display:none}
 .t{opacity:0;transform:translateY(26px) scale(.97);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i)*45ms)}
 .in .t{opacity:1;transform:none}
-.barf{transform:scaleX(0);transform-origin:left;transition:transform 1.1s cubic-bezier(.2,.8,.2,1) .5s}
+.barf{transform:scaleX(0);transform-origin:left;transition:transform 1.1s cubic-bezier(.2,.8,.2,1) var(--d,.5s)}
 .play .barf{transform:none}
-.ringp{stroke-dashoffset:364.4;transition:stroke-dashoffset 1.6s cubic-bezier(.3,.7,.2,1) .6s}
+.ringp{stroke-dashoffset:364.4;transition:stroke-dashoffset 1.6s cubic-bezier(.3,.7,.2,1) calc(var(--d,.5s) + .1s)}
 .play .ringp{stroke-dashoffset:222.3}
-.sprout{transform:scale(0);transform-origin:75px 92px;transition:transform .6s cubic-bezier(.2,1.5,.4,1) 1.9s}
+.sprout{transform:scale(0);transform-origin:75px 92px;transition:transform .6s cubic-bezier(.2,1.5,.4,1) calc(var(--d,.5s) + 1.4s)}
 .play .sprout{transform:none}
-.fl{display:inline-block;opacity:0;transform:perspective(300px) rotateX(90deg);transition:opacity .4s,transform .6s cubic-bezier(.2,1.2,.4,1);transition-delay:calc(.5s + var(--j)*110ms)}
+.fl{display:inline-block;opacity:0;transform:perspective(300px) rotateX(90deg);transition:opacity .4s,transform .6s cubic-bezier(.2,1.2,.4,1);transition-delay:calc(var(--d,.5s) + var(--j)*110ms)}
 .play .fl{opacity:1;transform:none}
-.wd{opacity:0;transform:translateY(10px);transition:opacity .6s,transform .6s;transition-delay:calc(.5s + var(--j)*260ms)}
+.wd{opacity:0;transform:translateY(10px);transition:opacity .6s,transform .6s;transition-delay:calc(var(--d,.5s) + var(--j)*260ms)}
 .play .wd{opacity:1;transform:none}
-.dot{opacity:.12;transform:scale(.55);transition:opacity .4s,transform .5s cubic-bezier(.2,1.4,.4,1);transition-delay:calc(.5s + var(--j)*80ms)}
+.dot{opacity:.12;transform:scale(.55);transition:opacity .4s,transform .5s cubic-bezier(.2,1.4,.4,1);transition-delay:calc(var(--d,.5s) + var(--j)*80ms)}
 .play .dot{opacity:1;transform:none}
-.face{transform:scale(1.3);opacity:.25;transition:transform .9s cubic-bezier(.2,.8,.2,1) .5s,opacity .6s .5s}
-.face path{stroke:#f3ece3;transition:stroke .4s 1.3s}
+.face{transform:scale(1.3);opacity:.25;transition:transform .9s cubic-bezier(.2,.8,.2,1) var(--d,.5s),opacity .6s var(--d,.5s)}
+.face path{stroke:#f3ece3;transition:stroke .4s calc(var(--d,.5s) + .8s)}
 .play .face{transform:none;opacity:1}.play .face path{stroke:#9fd8a8}
 @keyframes sweep{0%{transform:translateY(-34px);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateY(34px);opacity:0}}
 .scanline{position:absolute;left:50%;top:50%;width:64px;margin:-1px 0 0 -32px;height:2px;background:#9fd8a8;box-shadow:0 0 14px #9fd8a8;opacity:0}
-.play .scanline{animation:sweep 1.3s ease-in-out 1s 2 both}
-.pers,.biz{transition:background .5s 1.2s,color .5s 1.2s,box-shadow .5s 1.2s}
+.play .scanline{animation:sweep 1.3s ease-in-out calc(var(--d,.5s) + .5s) 2 both}
+.pers,.biz{transition:background .5s calc(var(--d,.5s) + .7s),color .5s calc(var(--d,.5s) + .7s),box-shadow .5s calc(var(--d,.5s) + .7s)}
 .play .pers{background:#2c211b!important;color:#f3ece3!important}
 .play .biz{background:#f3ece3!important;color:#2c211b!important;box-shadow:0 0 24px rgba(243,236,227,.35)}
-.duoimg{transform:scale(.9);opacity:.3;transition:transform 1.1s cubic-bezier(.2,.8,.2,1) .5s,opacity .8s .5s}
+.duoimg{transform:scale(.9);opacity:.3;transition:transform 1.1s cubic-bezier(.2,.8,.2,1) var(--d,.5s),opacity .8s var(--d,.5s)}
 .play .duoimg{transform:none;opacity:1}
-.ln{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:calc(.5s + var(--j)*280ms)}
+.ln{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--d,.5s) + var(--j)*280ms)}
 .play .ln{opacity:1;transform:none}
 @keyframes waves{0%,100%{opacity:1}50%{opacity:.35}}
-.play .waves{animation:waves 1s ease-in-out .4s 2}
-.ntf{opacity:0;transform:translateY(-18px) scale(.96);transition:opacity .5s 1.4s,transform .7s cubic-bezier(.2,1.3,.4,1) 1.4s}
+.play .waves{animation:waves 1s ease-in-out var(--d,.5s) 2}
+.ntf{opacity:0;transform:translateY(-18px) scale(.96);transition:opacity .5s calc(var(--d,.5s) + .9s),transform .7s cubic-bezier(.2,1.3,.4,1) calc(var(--d,.5s) + .9s)}
 .play .ntf{opacity:1;transform:none}
 .t:not(.play) *{transition-delay:0s!important}
+.t.again{--d:0s}
 .loopbtn{position:absolute;top:24px;right:24px;min-height:44px;padding:0 16px;border-radius:99px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#cbbfae;font-size:13px;font-weight:600;font-family:inherit;cursor:pointer}@media (hover:hover){.loopbtn:hover{color:#f3ece3;border-color:rgba(255,255,255,.3)}}@media (prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}.loopbtn{display:none}}
 .rv{opacity:.25;transform:translateY(14px);transition:opacity 1s,transform 1s cubic-bezier(.2,.8,.2,1)}
@@ -214,6 +215,7 @@ details{box-sizing:border-box}details[data-closing] summary i{transform:rotate(4
     if (still()) return stop(t);
     timers.set(t, setTimeout(() => {
       if (still()) return stop(t);
+      t.classList.add('again');   // replays start right away (the first play waits for the tile to fade in)
       t.classList.remove('play');
       timers.set(t, setTimeout(() => cycle(t, i), 1100));
     }, 4200 + (i % 4) * 250));   // ~2.2s to play in, then ~2s hold
