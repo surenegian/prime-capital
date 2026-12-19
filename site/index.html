@@ -215,8 +215,8 @@ details{box-sizing:border-box}details[data-closing] summary i{transform:rotate(4
     timers.set(t, setTimeout(() => {
       if (still()) return stop(t);
       t.classList.remove('play');
-      timers.set(t, setTimeout(() => cycle(t, i), 1700));
-    }, 6000 + (i % 4) * 650));
+      timers.set(t, setTimeout(() => cycle(t, i), 1100));
+    }, 4200 + (i % 4) * 250));   // ~2.2s to play in, then ~2s hold
   };
   const start = (t) => { const i = tiles.indexOf(t); if (!timers.has(t)) timers.set(t, setTimeout(() => cycle(t, i), 350 + i * 45)); };
   const tio = new IntersectionObserver((es) => es.forEach((e) => {
