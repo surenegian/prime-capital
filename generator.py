@@ -381,6 +381,9 @@ def home_seo() -> str:
         f'<meta name="twitter:image" content="{image}">',
         f'<script type="application/ld+json">{ld}</script>',
         f'<script type="application/ld+json">{faq}</script>',
+        # the site's own name, so Google shows "Prime Capital" above results instead of the pages.dev owner
+        '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "WebSite",
+            "name": "Prime Capital", "alternateName": "Prime Capital budget app", "url": SITE_URL + "/"}) + '</script>',
     ])
 
 apply_appearance()
@@ -402,6 +405,33 @@ for src_name, (dest, page) in DOC_PAGES.items():
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(html)
     print(dest, len(html), "bytes")
+
+# Feature pages (templates/features/<slug>.html): one page per search topic, in the doc page layout.
+# Each source starts with <!-- title: -->, <!-- description: -->, <!-- h1: --> and <!-- lede: --> lines.
+FEATURES = {}
+for f in sorted((pathlib.Path(__file__).parent / "templates" / "features").glob("*.html")):
+    src = f.read_text()
+    meta = dict(re.findall(r"<!-- (\w+): (.*?) -->", src))
+    FEATURES[f.stem] = (meta["h1"], re.sub(r"<!--.*?-->\n?", "", src).strip())
+    PAGE_SEO[f.stem] = (meta["title"], meta["description"])
+    FEATURES[f.stem] += (meta["lede"],)
+FEATURE_NAMES = {"apple-pay-expense-logging": "Apple Pay expense logging", "savings-goals": "Savings goals",
+                 "budget-app-no-account": "Budget app with no account", "multi-currency-budget-app": "Multi-currency budgets"}
+assert set(FEATURES) == set(FEATURE_NAMES), "add the new feature page to FEATURE_NAMES"
+for slug, (h1, body, lede) in FEATURES.items():
+    more = "".join(f'<li><a href="../{s}/">{FEATURE_NAMES[s]}</a></li>' for s in FEATURES if s != slug)
+    body += ('\n<h2>More in Prime Capital</h2>\n<ul>' + more + '<li><a href="../">Everything Prime Capital does</a></li></ul>')
+    badge = (f'<p class="updated rv" style="font-size:18px;line-height:1.55;max-width:600px">{lede}</p>'
+             f'<p class="rv" style="margin-top:24px"><a href="https://apps.apple.com/app/id{APP_STORE_ID}">'
+             '<img src="../assets/img/app-store-badge.svg" alt="Download on the App Store" width="150" height="50" style="display:block;height:50px;width:auto"></a></p>')
+    html = doc_tpl.replace("<!--SEO-->", doc_seo(slug), 1).replace("{{ROOT}}", "../").replace("__ACCENT__", ACCENTS[APPEARANCE])
+    assert '<p class="updated rv">Last updated {{UPDATED}}</p>' in html
+    html = html.replace('<p class="updated rv">Last updated {{UPDATED}}</p>', badge).replace("{{TITLE}}", h1).replace("{{BODY}}", body)
+    for s in ("privacy", "terms", "support"):
+        html = html.replace("{{NAV_" + s + "}}", "")
+    (OUT / slug).mkdir(parents=True, exist_ok=True)
+    (OUT / slug / "index.html").write_text(html)
+    print(OUT / slug / "index.html", len(html), "bytes")
 
 (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n")
 (OUT / "sitemap.xml").write_text(
