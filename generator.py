@@ -357,7 +357,7 @@ def home_seo() -> str:
         f'<meta name="apple-itunes-app" content="app-id={APP_STORE_ID}">',
         f'<link rel="icon" href="{LOGO_IMG}">',
         f'<link rel="apple-touch-icon" href="{LOGO_IMG}">',
-        '<link rel="preload" as="image" href="assets/img/shot-home-780.webp" fetchpriority="high">',
+        '<link rel="preload" as="image" href="assets/img/phone-home-780.webp" fetchpriority="high">',
         '<meta property="og:type" content="website">',
         '<meta property="og:site_name" content="Prime Capital">',
         f'<meta property="og:title" content="{title}">',
