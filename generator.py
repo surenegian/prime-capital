@@ -284,13 +284,26 @@ FACT_FIXES = {
     "Existing entries are unaffected; only how amounts are displayed changes.":
         "Your entries stay exactly as they are. If any account uses another currency, the app asks you to confirm "
         "and then to enter fresh exchange rates, so your net worth stays correct.",
+    # iCloud sync is ON by default (Store.swift: iCloudSyncEnabled ?? true); the vendor copy said opt-in. Wording approved Dec 2026.
+    "Your data stays on your device, and — only if you choose to enable it — syncs through your own private iCloud account. We never see it.":
+        "Your data stays on your device and, if you&#x27;re signed into iCloud, is backed up to your own private iCloud account. "
+        "This is on by default, and you can turn it off at any time. We never see it.",
+    "Prime Capital can optionally back up and sync your data through": "Prime Capital backs up and syncs your data through",
+    "It does not pass through any server we operate, because we don&#x27;t operate one.</p><h2>Exchange rate lookups</h2>":
+        "It does not pass through any server we operate, because we don&#x27;t operate one.</p><p>iCloud sync is on by default. "
+        "You can turn it off at any time in Settings → Data &amp; Reports. When you do, the app asks iCloud to delete the copy "
+        "stored there, and the data on your device stays where it is.</p><h2>Exchange rate lookups</h2>",
+    "stored on your own device and, only if you enable it, synced through":
+        "stored on your own device and, if you&#x27;re signed into iCloud and haven&#x27;t turned sync off, synced through",
+    "Your data stays on your device and, only if you enable it, syncs through your own private iCloud account.":
+        "Your data stays on your device and, unless you turn sync off, in your own private iCloud account.",
 }
+DOC_UPDATED = "December 23, 2026"   # "Last updated" on privacy/terms/support; change it whenever their wording changes
 
 def extract_doc(raw: str):
     """Pull (title, updated, body_html) out of a vendor doc page."""
     title = re.search(r'<h1[^>]*>(.*?)</h1>', raw, re.S).group(1).strip()
-    meta = re.sub(r"<!--.*?-->", "", re.search(r'<p class="alf-doc-meta">(.*?)</p>', raw, re.S).group(1))
-    updated = re.sub(r"\s+", " ", meta.split("Last updated")[1]).strip()
+    updated = DOC_UPDATED
     body = re.search(r'<div class="alf-prose">(.*?)</div>', raw, re.S).group(1)
     body = re.sub(r"<!--.*?-->", "", body)
     # facts that changed in the app after the vendor copy was written (checked against the app source)
