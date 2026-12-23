@@ -416,7 +416,8 @@ for f in sorted((pathlib.Path(__file__).parent / "templates" / "features").glob(
     PAGE_SEO[f.stem] = (meta["title"], meta["description"])
     FEATURES[f.stem] += (meta["lede"],)
 FEATURE_NAMES = {"apple-pay-expense-logging": "Apple Pay expense logging", "savings-goals": "Savings goals",
-                 "budget-app-no-account": "Budget app with no account", "multi-currency-budget-app": "Multi-currency budgets"}
+                 "budget-app-no-account": "Budget app with no account", "multi-currency-budget-app": "Multi-currency budgets",
+                 "monthly-budget-app": "Monthly budgets"}
 assert set(FEATURES) == set(FEATURE_NAMES), "add the new feature page to FEATURE_NAMES"
 for slug, (h1, body, lede) in FEATURES.items():
     more = "".join(f'<li><a href="../{s}/">{FEATURE_NAMES[s]}</a></li>' for s in FEATURES if s != slug)

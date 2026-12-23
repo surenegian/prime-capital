@@ -1,0 +1,124 @@
+<!doctype html>
+<!-- Document page template (privacy / terms / support). generator.py fills the title, updated date,
+     body and footer nav state, and injects the SEO block into <head>.
+     Tokens, header and footer are copied from home.html: keep them in sync if either changes. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monthly Budget App for iPhone - Prime Capital</title>
+<meta name="description" content="Set a monthly limit for any category, see what is left and get a heads-up when you go over. A free, private budget app for iPhone. No account, no ads.">
+<link rel="canonical" href="https://prime-capital-app.pages.dev/monthly-budget-app/">
+<meta name="theme-color" content="#1d1611">
+<link rel="icon" href="../assets/img/v1-86ff3b4995f993732fca-9cfdf38b9eba223c.webp">
+<link rel="apple-touch-icon" href="../assets/img/v1-86ff3b4995f993732fca-9cfdf38b9eba223c.webp">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Prime Capital">
+<meta property="og:title" content="Monthly Budget App for iPhone - Prime Capital">
+<meta property="og:description" content="Set a monthly limit for any category, see what is left and get a heads-up when you go over. A free, private budget app for iPhone. No account, no ads.">
+<meta property="og:url" content="https://prime-capital-app.pages.dev/monthly-budget-app/">
+<meta property="og:image" content="https://prime-capital-app.pages.dev/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Monthly Budget App for iPhone - Prime Capital">
+<meta name="twitter:description" content="Set a monthly limit for any category, see what is left and get a heads-up when you go over. A free, private budget app for iPhone. No account, no ads.">
+<meta name="twitter:image" content="https://prime-capital-app.pages.dev/assets/img/og-image.png">
+<style>
+:root{
+  --bg:#1d1611; --stone:#2a201a; --ink:#f3ece3; --muted:#a89b8a; --hair:rgba(255,255,255,.1); --accent:#e9b872;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",system-ui,sans-serif;
+  --ease:cubic-bezier(.32,.72,0,1);
+}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg)}
+body{font:16px/1.55 var(--sans);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:hidden;min-height:100vh;display:flex;flex-direction:column}
+a{color:inherit;touch-action:manipulation}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px;width:100%}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:10px}
+
+header{position:sticky;top:0;z-index:20;background:rgba(29,22,17,.94);border-bottom:1px solid var(--hair)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px;letter-spacing:-.01em;text-decoration:none}
+.brand img{width:28px;height:28px;border-radius:8px}
+.btn{display:inline-flex;align-items:center;min-height:40px;padding:0 18px;border-radius:999px;background:#f6efe6;color:#2c211b;font-weight:600;font-size:14px;text-decoration:none;transition:transform .35s var(--ease),background .3s}
+.btn:active{transform:scale(.97)}
+@media (hover:hover){.btn:hover{background:#fff}}
+
+main{flex:1}
+.doc{max-width:720px;margin:0 auto;padding:40px 24px 96px}
+.back{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:14px;font-weight:500;color:var(--muted);text-decoration:none;transition:color .25s}
+@media (hover:hover){.back:hover{color:var(--ink)}}
+.back svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+h1{margin-top:16px;font-size:clamp(36px,5.4vw,60px);line-height:1.02;letter-spacing:-.045em;font-weight:600;text-wrap:balance}
+.updated{margin-top:14px;font-size:14px;color:var(--muted)}
+.rule{height:1px;background:var(--hair);margin:36px 0 8px}
+
+.prose h2{margin:44px 0 12px;font-size:clamp(21px,2.4vw,26px);line-height:1.2;letter-spacing:-.025em;font-weight:600;text-wrap:balance}
+.prose p{margin:0 0 16px;font-size:17px;line-height:1.7;color:rgba(243,236,227,.82);text-wrap:pretty}
+.prose ul{margin:0 0 16px;padding-left:22px}
+.prose li{margin:0 0 10px;font-size:17px;line-height:1.65;color:rgba(243,236,227,.82);padding-left:4px}
+.prose li::marker{color:var(--muted)}
+.prose strong{font-weight:600;color:var(--ink)}
+.prose a{text-decoration:underline;text-decoration-color:rgba(243,236,227,.35);text-underline-offset:3px;transition:text-decoration-color .25s}
+@media (hover:hover){.prose a:hover{text-decoration-color:var(--ink)}}
+
+footer{border-top:1px solid var(--hair);padding:20px 0 28px;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+footer a{text-decoration:none;display:inline-flex;min-height:44px;align-items:center;padding:0 10px}
+footer .legal{margin-left:auto}
+footer .feat{flex-basis:100%;display:flex;flex-wrap:wrap;margin:0 -10px}
+footer .soc{margin-left:-8px}footer .soc a{padding:0 8px}
+footer .soc svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:480px){footer .feat{margin:0 -6px}footer{font-size:13px}footer .wrap{gap:0 4px}footer a{padding:0 6px}}
+footer a[aria-current="page"]{color:var(--ink);font-weight:600}
+@media (hover:hover){footer a:hover{color:var(--ink)}}
+
+.shot{float:right;width:250px;margin:28px 0 24px 48px}
+.shot img{display:block;width:100%;height:auto;filter:drop-shadow(0 24px 32px rgba(0,0,0,.45))}
+.doc:has(.shot){max-width:880px}
+@media (max-width:700px){.shot{float:none;width:230px;margin:32px auto 8px}}
+
+@view-transition{navigation:auto}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+.rv{opacity:0;transform:translateY(16px);animation:rise .8s var(--ease) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;animation:none}}
+@media (max-width:600px){.doc{padding-top:24px}.prose p,.prose li{font-size:16px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="../"><img src="../assets/img/v1-86ff3b4995f993732fca-9cfdf38b9eba223c.webp" alt="">Prime Capital</a>
+  <a class="btn" href="https://apps.apple.com/app/id6792149434">Download</a>
+</div></header>
+
+<main>
+  <article class="doc">
+    <a class="back rv" href="../"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>Prime Capital</a>
+    <h1 class="rv">A limit for coffee. None for rent.</h1>
+    <p class="updated rv" style="font-size:18px;line-height:1.55;max-width:600px">Set a monthly limit only for the categories you want to watch. Prime Capital shows what is left to spend and tells you when one goes over.</p><p class="rv" style="margin-top:24px"><a href="https://apps.apple.com/app/id6792149434"><img src="../assets/img/app-store-badge.svg" alt="Download on the App Store" width="150" height="50" style="display:block;height:50px;width:auto"></a></p>
+    <div class="rule"></div>
+    <div class="prose rv">
+<figure class="shot"><img src="../assets/img/phone-stats-780.webp" width="780" height="1612" alt="Statistics screen: spending by category against each monthly limit, with a warning beside the ones that went over"></figure>
+<h2>How it works</h2>
+<p>Open Budgets, tap a category and set its monthly limit. Groceries, dining, transport: whatever tends to run away from you. Categories without a limit are simply left alone.</p>
+<p>Budgets then shows how much is left to spend and how many days are left to spend it in.</p>
+<h2>When you go over</h2>
+<ul>
+<li><strong>You get a heads-up.</strong> A warning tells you which category went over and by how much, and its bar turns red.</li>
+<li><strong>A one-off can stay a one-off.</strong> Raise the limit for this month only, or for every month.</li>
+</ul>
+<h2>Your month, not the calendar's</h2>
+<p>Paid on the 25th? Set your statement day and a month runs from payday to payday, in your budgets, statistics and reports.</p>
+<h2>Less to type in</h2>
+<p>Apple Pay purchases can log themselves, receipts can be scanned, and your bank's OFX, QFX or CSV export can be imported. Your budgets stay current with less work.</p>
+<h2>More in Prime Capital</h2>
+<ul><li><a href="../apple-pay-expense-logging/">Apple Pay expense logging</a></li><li><a href="../budget-app-no-account/">Budget app with no account</a></li><li><a href="../multi-currency-budget-app/">Multi-currency budgets</a></li><li><a href="../savings-goals/">Savings goals</a></li><li><a href="../">Everything Prime Capital does</a></li></ul>
+    </div>
+  </article>
+</main>
+
+<footer><div class="wrap"><nav class="feat" aria-label="Features"><a href="../apple-pay-expense-logging/">Apple Pay logging</a><a href="../monthly-budget-app/">Monthly budgets</a><a href="../savings-goals/">Savings goals</a><a href="../budget-app-no-account/">No-account budget app</a><a href="../multi-currency-budget-app/">Multi-currency</a></nav><span>© 2026 Prime Capital</span>
+  <nav class="legal" aria-label="Legal"><a href="../privacy/">Privacy</a><a href="../terms/">Terms</a><a href="../support/">Support</a></nav>
+  <nav class="soc" aria-label="Follow along"><a href="https://www.linkedin.com/company/prime-capital-finance" target="_blank" rel="noopener noreferrer" aria-label="Prime Capital on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.5v.01M12 17v-6.5M12 13.5a3 3 0 0 1 6 0V17"/></svg></a><a href="https://www.instagram.com/primecapitalapp" target="_blank" rel="noopener noreferrer" aria-label="Prime Capital on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5v.01"/></svg></a></nav></div></footer>
+</body>
+</html>

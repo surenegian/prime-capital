@@ -7,6 +7,42 @@
 <p>Open an account, tap Edit Account and set a goal. From then on the account shows a progress ring: for example, a Japan trip with €1&nbsp;180 saved of €3&nbsp;000 shows 39%.</p>
 <p>Add a date and the app works out the monthly amount for you: that same trip by September 2027 takes €236 a month.</p>
 <p>Progress updates on its own as the account's balance changes, whether you add money by hand, move it with a transfer or import it from your bank's export.</p>
+<style>
+.calc{clear:both;margin:40px 0 8px;padding:28px;border-radius:28px;background:linear-gradient(180deg,#33271f,#261c16);border:1px solid rgba(233,184,114,.3)}
+.calc h2{margin:0 0 20px}
+.calc .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.calc label{display:block;font-size:15px;color:var(--muted)}
+.calc input[type=number]{display:block;width:100%;margin-top:8px;height:52px;padding:0 16px;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:#1d1611;color:var(--ink);font:600 20px var(--sans)}
+.calc .months{margin-top:20px}.calc .months b{color:var(--ink)}
+.calc input[type=range]{display:block;width:100%;height:44px;margin:0;accent-color:#e9b872}
+.calc output{display:block;margin-top:12px;font-size:clamp(26px,5vw,38px);line-height:1.15;letter-spacing:-.03em;font-weight:700;color:#e9b872}
+.prose .calc small{display:block;margin-top:10px;font-size:14px;color:var(--muted)}
+@media (max-width:480px){.calc{padding:22px 18px}.calc .row{grid-template-columns:1fr}}
+</style>
+<form class="calc" id="calc" hidden>
+<h2>Try it: how much a month?</h2>
+<div class="row"><label>I want to save<input type="number" name="target" min="0" step="any" inputmode="decimal" value="2000"></label><label>I already have<input type="number" name="saved" min="0" step="any" inputmode="decimal" value="500"></label></div>
+<label class="months">In <b></b><input type="range" name="months" min="1" max="60" value="12"></label>
+<output for="target saved months"></output>
+<small>Works in any currency. It runs on this page and nothing you type is sent anywhere.</small>
+</form>
+<script>
+(() => {
+  const f = document.getElementById('calc'), out = f.querySelector('output'), when = f.querySelector('.months b');
+  const num = (el) => Math.max(0, Number(el.value) || 0);
+  const show = () => {
+    const n = Number(f.months.value), left = num(f.target) - num(f.saved), now = new Date();
+    const by = new Date(now.getFullYear(), now.getMonth() + n, 1).toLocaleDateString('en', { month: 'long', year: 'numeric' });
+    when.textContent = n + (n === 1 ? ' month' : ' months') + ', by ' + by;
+    f.months.setAttribute('aria-valuetext', when.textContent);
+    out.textContent = !num(f.target) ? 'Enter an amount to start.' : left <= 0 ? "You're already there." : Math.ceil(left / n).toLocaleString('en') + ' a month';
+  };
+  f.addEventListener('input', show);
+  f.addEventListener('submit', (e) => e.preventDefault());
+  show();
+  f.hidden = false;
+})();
+</script>
 <h2>Built for real saving</h2>
 <ul>
 <li>A goal on any account, so you can save for several things at once.</li>
@@ -14,4 +50,4 @@
 <li>Works with every currency the app supports, 25 in total.</li>
 </ul>
 <h2>Private by design</h2>
-<p>Your goals and balances stay on your iPhone, or in your own private iCloud if you turn sync on. There is no account to create and nothing is sent to us.</p>
+<p>Your goals and balances stay on your iPhone and, unless you turn sync off, in your own private iCloud. There is no account to create and nothing is sent to us.</p>

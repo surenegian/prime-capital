@@ -77,6 +77,8 @@ footer a[aria-current="page"]{color:var(--ink);font-weight:600}
 .doc:has(.shot){max-width:880px}
 @media (max-width:700px){.shot{float:none;width:230px;margin:32px auto 8px}}
 
+@view-transition{navigation:auto}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
 .rv{opacity:0;transform:translateY(16px);animation:rise .8s var(--ease) forwards}
 @keyframes rise{to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;animation:none}}
@@ -99,7 +101,7 @@ footer a[aria-current="page"]{color:var(--ink);font-weight:600}
 <figure class="shot"><img src="../assets/img/phone-currency-780.webp" width="780" height="1612" alt="Editing a US dollar account: exchange rate to the euro and the balance in both currencies"></figure>
 <h2>How it works</h2>
 <p>Give each account its own currency: a euro bank account, a dollar card, cash in dram. Your net worth and statistics are shown in your main currency.</p>
-<p>Need a current exchange rate? The app can look one up for you. That lookup sends only the two currency codes, nothing about you or your money.</p>
+<p>Need a current exchange rate? The app can look one up for you. It only happens when you tap Fetch Rate, and nothing about you or your money is sent.</p>
 <p>If you change your main currency, your entries stay exactly as they are. The app asks you to confirm and then to enter fresh rates for accounts in other currencies, so your net worth stays correct.</p>
 <h2>Made for people who live in more than one currency</h2>
 <ul>
@@ -108,14 +110,14 @@ footer a[aria-current="page"]{color:var(--ink);font-weight:600}
 <li>Personal and Business profiles, to keep different parts of your life apart.</li>
 </ul>
 <h2>Private by design</h2>
-<p>No sign-up, no server and no ads. Your accounts stay on your iPhone, or in your own private iCloud if you turn sync on.</p>
+<p>No sign-up, no server and no ads. Your accounts stay on your iPhone and, unless you turn sync off, in your own private iCloud.</p>
 <h2>More in Prime Capital</h2>
-<ul><li><a href="../apple-pay-expense-logging/">Apple Pay expense logging</a></li><li><a href="../budget-app-no-account/">Budget app with no account</a></li><li><a href="../savings-goals/">Savings goals</a></li><li><a href="../">Everything Prime Capital does</a></li></ul>
+<ul><li><a href="../apple-pay-expense-logging/">Apple Pay expense logging</a></li><li><a href="../budget-app-no-account/">Budget app with no account</a></li><li><a href="../monthly-budget-app/">Monthly budgets</a></li><li><a href="../savings-goals/">Savings goals</a></li><li><a href="../">Everything Prime Capital does</a></li></ul>
     </div>
   </article>
 </main>
 
-<footer><div class="wrap"><nav class="feat" aria-label="Features"><a href="../apple-pay-expense-logging/">Apple Pay logging</a><a href="../savings-goals/">Savings goals</a><a href="../budget-app-no-account/">No-account budget app</a><a href="../multi-currency-budget-app/">Multi-currency</a></nav><span>© 2026 Prime Capital</span>
+<footer><div class="wrap"><nav class="feat" aria-label="Features"><a href="../apple-pay-expense-logging/">Apple Pay logging</a><a href="../monthly-budget-app/">Monthly budgets</a><a href="../savings-goals/">Savings goals</a><a href="../budget-app-no-account/">No-account budget app</a><a href="../multi-currency-budget-app/">Multi-currency</a></nav><span>© 2026 Prime Capital</span>
   <nav class="legal" aria-label="Legal"><a href="../privacy/">Privacy</a><a href="../terms/">Terms</a><a href="../support/">Support</a></nav>
   <nav class="soc" aria-label="Follow along"><a href="https://www.linkedin.com/company/prime-capital-finance" target="_blank" rel="noopener noreferrer" aria-label="Prime Capital on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.5v.01M12 17v-6.5M12 13.5a3 3 0 0 1 6 0V17"/></svg></a><a href="https://www.instagram.com/primecapitalapp" target="_blank" rel="noopener noreferrer" aria-label="Prime Capital on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5v.01"/></svg></a></nav></div></footer>
 </body>

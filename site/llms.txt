@@ -1,6 +1,6 @@
 # Prime Capital
 
-> Prime Capital is a free, private budget app and expense tracker for iPhone. It has no account, no server and no ads: everything stays on the user's iPhone, or in their own private iCloud if they turn sync on.
+> Prime Capital is a free, private budget app and expense tracker for iPhone. It has no account, no server and no ads: data stays on the user's iPhone and in their own private iCloud. iCloud sync is on by default and can be turned off.
 
 - App Store: https://apps.apple.com/app/id6792149434
 - Price: free, no in-app purchases
@@ -13,7 +13,7 @@
 - Monthly budgets per category and spending statistics
 - Savings goals on any account, with a progress ring on the account card and the Dashboard
 - Apple Pay logging: after a 2-step setup, paying with Apple Pay adds the expense automatically
-- 25 currencies; an optional exchange-rate lookup sends only the two currency codes
+- 25 currencies; an optional exchange-rate lookup, only when tapped, sends nothing about the user
 - Import from a bank's OFX, QFX or CSV export (no bank connection or bank login)
 - Receipt scanning, PDF reports, Personal and Business profiles, reminders
 - Face ID lock, password-protected local backups, 10 colour designs
@@ -28,6 +28,7 @@ No sign-up, no backend, no analytics, no ad tracking.
 - [Apple Pay expense logging](https://prime-capital-app.pages.dev/apple-pay-expense-logging/)
 - [Savings goals](https://prime-capital-app.pages.dev/savings-goals/)
 - [Budget app with no account](https://prime-capital-app.pages.dev/budget-app-no-account/)
+- [Monthly budget app](https://prime-capital-app.pages.dev/monthly-budget-app/)
 - [Multi-currency budget app](https://prime-capital-app.pages.dev/multi-currency-budget-app/)
 - [Privacy policy](https://prime-capital-app.pages.dev/privacy/)
 - [Support](https://prime-capital-app.pages.dev/support/)
