@@ -293,6 +293,16 @@ FACT_FIXES = {
         "It does not pass through any server we operate, because we don&#x27;t operate one.</p><p>iCloud sync is on by default. "
         "You can turn it off at any time in Settings → Data &amp; Reports. When you do, the app asks iCloud to delete the copy "
         "stored there, and the data on your device stays where it is.</p><h2>Exchange rate lookups</h2>",
+    # Since app 1.5.3 a rate is also looked up by itself in two cases. Same wording as the app's PrivacyPolicyView.swift.
+    "The one outside network request is one you trigger yourself: an optional currency exchange-rate lookup that sends only two currency codes, nothing about you.":
+        "The one outside network request is a currency exchange-rate lookup, only when you use more than one currency. It sends only two currency codes, nothing about you.",
+    "This is the only network request Prime Capital makes to anything other than your own iCloud, and it only happens when you tap that button — never automatically or in the background.":
+        "The app also looks one up by itself when you pick two accounts in different currencies for a transfer and no rate is saved, "
+        "or when you change your main currency. This is the only network request Prime Capital makes to anything other than your own "
+        "iCloud, and it never happens in the background.",
+    "If you&#x27;d rather not make this request at all, you can always type a rate in by hand instead.":
+        "You can always type a rate in by hand instead.",
+    "September 26, 2026": "January 1, 2027",
     "stored on your own device and, only if you enable it, synced through":
         "stored on your own device and, if you&#x27;re signed into iCloud and haven&#x27;t turned sync off, synced through",
     "Your data stays on your device and, only if you enable it, syncs through your own private iCloud account.":
